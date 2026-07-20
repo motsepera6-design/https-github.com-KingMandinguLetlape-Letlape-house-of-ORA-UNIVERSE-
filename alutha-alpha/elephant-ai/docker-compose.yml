@@ -1,0 +1,5 @@
+services:
+  elephant:
+    build: .
+    container_name: elephant-ai
+    restart: unless-stopped

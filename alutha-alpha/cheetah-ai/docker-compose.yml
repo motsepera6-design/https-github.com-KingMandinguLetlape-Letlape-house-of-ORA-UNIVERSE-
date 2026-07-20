@@ -1,0 +1,5 @@
+services:
+  cheetah:
+    build: .
+    container_name: cheetah-ai
+    restart: unless-stopped

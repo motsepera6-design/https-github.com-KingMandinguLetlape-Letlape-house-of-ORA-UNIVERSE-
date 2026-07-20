@@ -1,4 +1,16 @@
 services:
+  kgosi-tau:
+    build: ./kgosi-tau
+    container_name: alutha-kgosi-tau
+    restart: unless-stopped
+    environment:
+      - KGOSI_REALM=Alutha Alpha
+  elephant-ai:
+    build: ./elephant-ai
+    container_name: alutha-elephant
+    restart: unless-stopped
+    environment:
+      - ELEPHANT_MEMORY=The Long Dust
   rhino-ai:
     build: ./rhino-ai
     container_name: alutha-rhino

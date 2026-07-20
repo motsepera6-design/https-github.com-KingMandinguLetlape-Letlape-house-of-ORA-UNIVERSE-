@@ -12,3 +12,9 @@ services:
     restart: unless-stopped
     environment:
       - HERD_NAME=The Mark
+  cheetah-ai:
+    build: ./cheetah-ai
+    container_name: alutha-cheetah
+    restart: unless-stopped
+    environment:
+      - CHEETAH_TERRITORY=The Open Run

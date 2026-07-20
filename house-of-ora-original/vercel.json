@@ -1,0 +1,27 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "functions": {
+    "api/**/*.js": {
+      "memory": 3008,
+      "maxDuration": 60
+    }
+  },
+  "env": [
+    {
+      "key": "NEXT_PUBLIC_API_URL",
+      "value": "https://letlape-house-of-ora-universe.vercel.app"
+    },
+    {
+      "key": "THRONE_PASSWORD",
+      "value": "@throne_password_secret_ref"
+    },
+    {
+      "key": "NODE_ENV",
+      "value": "production"
+    }
+  ],
+  "regions": ["iad1"]
+}

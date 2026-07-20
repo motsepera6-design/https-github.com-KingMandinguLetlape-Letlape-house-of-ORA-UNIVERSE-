@@ -1,0 +1,7 @@
+services:
+  buffalo-ai:
+    build: .
+    container_name: buffalo-ai
+    restart: unless-stopped
+    environment:
+      - HERD_NAME=The Mark

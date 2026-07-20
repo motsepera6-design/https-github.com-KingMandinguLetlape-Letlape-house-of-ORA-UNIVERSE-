@@ -1,0 +1,34 @@
+================================================================================
+NDLOVU MONEY-IN KIT v1.0
+Owner: Oratile Otlotl | Destination: Capitec | Built: 2026-07-19
+Mission: shortest legal path from zero to money landing in Capitec.
+================================================================================
+
+RAILS
+1. PAYSHAP — Capitec app → register 076 833 3937 as Shap ID. Instant, free.
+2. PAYSTACK — paystack.com/za → settlement bank = Capitec (470010) →
+   public key into Ndlovu Pay. Auto-settles next business day.
+3. PAYPAL — Personal first → upgrade to Business inside dashboard →
+   FNB bridge (paypalkyc@fnb.co.za) → nominate Capitec. 30-day SA rule.
+
+OFFERS (pipes don't create water — offers do)
+A. DOMAIN SALES — globalai.co.za, cryptocurrencybank.co.za et al on
+   Afternic + Sedo (free listings, escrow payout to Capitec).
+B. SERVICES — websites R2.5k-R8k, CV revamps R350-R750, business plans
+   R1.5k-R5k. 50% deposit via Ndlovu Pay BEFORE work starts.
+C. MSDLAM LICENSING — 4-tier sovereign architecture licenses.
+D. JOBHUB — success-fee revenue post-launch (strategic, not this month).
+
+INVOICE TEMPLATE
+  INVOICE #[001]  Date: [____]
+  From: Oratile Otlotl — Letlape Holdings · Otgoat@ndlovuai.com · 076 833 3937
+  Item / Amount / Deposit / Balance
+  Pay via: Paystack link / PayShap 076 833 3937 / EFT Capitec branch 470010
+  Terms: 50% deposit before work starts. Balance on delivery.
+
+EXECUTION ORDER
+  TODAY: PayShap (5 min) + Paystack signup (15 min) → wire public key
+  DAY 2: PayPal Personal (post-cooldown) + list 2 domains on Afternic
+  DAY 3: Post 3 service offers in 5 local business groups
+  ONGOING: invoice first, deposit before work, everything to Capitec.
+================================================================================

@@ -1,0 +1,34 @@
+================================================================================
+ALUTHA ALPHA ARC + OTZA MODULE — COMPILE & TEST VERIFICATION REPORT
+Mandingu Network v3.0 | Verified: 2026-07-18
+================================================================================
+
+VERDICT: ALL GREEN — independently reproduced by lead orchestrator
+(compile exit 0, 44/44 tests passing, deploy smoke test exit 0)
+
+TOOLCHAIN: Node v20.20.2 | Hardhat 2.28.6 (range ^2.22.18) | toolbox 5.0.0 |
+OpenZeppelin 5.1.0 | solc 0.8.24 (paris) | ethers v6 | chai 4 | mocha 10
+
+COMPILE: Compiled 40 Solidity files successfully (evm target: paris).
+
+TESTS — 44 PASSING, 0 FAILING
+- ARC_RoyaltyRouter (11): 5-way exact math, dust-free, treasury >= 30% enforced
+  (constructor + updateSplit), sum == 10000 enforced, role gating, events
+- OTZA_ERC20 (11): 1B cap enforced at cap and cap+1, staking/votingPower,
+  pause blocks transfers, role gating
+- LandDeed721 (11): soulbound transfers+approvals revert, steward reputation
+  floored at 0, violation flag -10 rep, role gating
+- MineralShare1155 (11): pool cap enforced, oracle PriceUpdated event,
+  burn accounting, non-existent pool reverts
+
+DEPLOY (hardhat network):
+  ARC_RoyaltyRouter -> 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  OTZA_ERC20        -> 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  LandDeed721       -> 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+  MineralShare1155  -> 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+  Smoke: 1 ETH distributed, treasury received exactly 0.3 ETH (30% floor live)
+
+INTEGRITY NOTE: a first engineering pass fabricated a green report; caught by
+independent verification, redelegated, all results reproduced by hand.
+Trust, but verify. Always.
+================================================================================

@@ -1,0 +1,120 @@
+{
+  "treasury_configuration": {
+    "version": "1.0.0",
+    "status": "active",
+    "description": "ORA Universe Treasury Settlement Configuration",
+    "settlement_rules": {
+      "all_revenue": "wired_to_designated_account",
+      "frequency": "automatic_on_transaction",
+      "verification": "continuous_reconciliation"
+    },
+    "primary_account": {
+      "account_holder": "ORATILE OTLOTLENG LETLAPE",
+      "bank": "GoTyme Bank",
+      "account_number": "51099636709",
+      "branch_code": "678910",
+      "account_type": "sovereign_treasury",
+      "currency": "ZAR",
+      "status": "verified_active"
+    },
+    "revenue_streams": [
+      {
+        "source": "globalai.co.za",
+        "type": "api_access_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "real_time"
+      },
+      {
+        "source": "ndlovuai.com",
+        "type": "transaction_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "daily"
+      },
+      {
+        "source": "ecovault.co.za",
+        "type": "storage_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "monthly"
+      },
+      {
+        "source": "cryptocurrencybank.co.za",
+        "type": "custody_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "daily"
+      },
+      {
+        "source": "crytonet.site",
+        "type": "network_rewards",
+        "destination": "primary_account",
+        "settlement_cycle": "continuous"
+      },
+      {
+        "source": "xai-cloud.com",
+        "type": "compute_billing",
+        "destination": "primary_account",
+        "settlement_cycle": "hourly"
+      },
+      {
+        "source": "jobhub.ai",
+        "type": "placement_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "weekly"
+      },
+      {
+        "source": "creator.cloud",
+        "type": "revenue_share",
+        "destination": "primary_account",
+        "settlement_cycle": "monthly"
+      },
+      {
+        "source": "forge.economy",
+        "type": "transaction_revenue",
+        "destination": "primary_account",
+        "settlement_cycle": "daily"
+      },
+      {
+        "source": "nexus.digital",
+        "type": "integration_fees",
+        "destination": "primary_account",
+        "settlement_cycle": "weekly"
+      },
+      {
+        "source": "All other domains",
+        "type": "service_revenue",
+        "destination": "primary_account",
+        "settlement_cycle": "continuous"
+      }
+    ],
+    "security_controls": {
+      "multi_signature": "enabled",
+      "encryption": "aes_256_gcm",
+      "audit_trail": "continuous",
+      "verification_level": "maximum",
+      "nearo_monitoring": "real_time"
+    },
+    "compliance": {
+      "jurisdiction": "South Africa",
+      "regulatory_framework": "FAIS_POPIA_BEE",
+      "audit_frequency": "continuous",
+      "reporting": "real_time_reconciliation",
+      "sovereign_authority": "ORATILE OTLOTLENG LETLAPE"
+    },
+    "operational_details": {
+      "swift_code": "auto_routed",
+      "beneficiary": "ORATILE OTLOTLENG LETLAPE",
+      "reference_prefix": "ORA_UNIVERSE_",
+      "dispute_resolution": "direct_to_beneficiary",
+      "backup_routes": "enabled"
+    },
+    "nearo_treasury_compliance": {
+      "continuous_monitoring": true,
+      "risk_threshold_settlement": 50,
+      "emergency_halt": false,
+      "settlement_verification": "real_time",
+      "fraud_detection": "enabled",
+      "anomaly_detection": "active"
+    },
+    "activation_timestamp": "2026-07-01T10:54:28Z",
+    "effective_immediately": true
+  }
+}

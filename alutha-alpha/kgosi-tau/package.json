@@ -1,0 +1,1 @@
+{"name":"kgosi-tau","version":"1.0.0","private":true,"scripts":{"build":"tsc","start":"node dist/index.js","dev":"tsx src/index.ts"},"dependencies":{"eventemitter3":"^5.0.1","uuid":"^9.0.1"},"devDependencies":{"@types/uuid":"^9.0.7","tsx":"^4.16.2","typescript":"^5.5.4"}}

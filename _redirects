@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects — clean paths for the ORA Universe portal
+/pay          /ndlovu-pay/           302
+/payouts      /payouts-v2/payouts.html  302
+/crytonet     /crytonet/             302
+/bank         /bank/                 302
+/jobs         /jobhub/               302
+/jobhub-app   https://github.com/LetlapeFoundation/Jobhub  302
+/repo         https://github.com/KingMandinguLetlape/Letlape-house-of-ORA-UNIVERSE-  302

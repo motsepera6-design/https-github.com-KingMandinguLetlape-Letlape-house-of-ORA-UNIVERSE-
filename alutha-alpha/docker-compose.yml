@@ -6,3 +6,9 @@ services:
     environment:
       - RHINO_TERRITORY=ARC Sovereign Land
       - RHINO_TREASURY=OTZA Treasury
+  buffalo-ai:
+    build: ./buffalo-ai
+    container_name: alutha-buffalo
+    restart: unless-stopped
+    environment:
+      - HERD_NAME=The Mark

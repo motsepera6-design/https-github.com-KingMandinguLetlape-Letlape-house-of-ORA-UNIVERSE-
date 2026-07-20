@@ -1,0 +1,21 @@
+{
+  "name": "rhino-ai",
+  "version": "1.0.0",
+  "description": "Rhino AI — the living security, enforcement and recovery organism of Alutha Alpha (Hellwatch + TARS)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "smoke": "npm run build && node dist/index.js"
+  },
+  "dependencies": {
+    "eventemitter3": "^5.0.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/uuid": "^9.0.7",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  }
+}

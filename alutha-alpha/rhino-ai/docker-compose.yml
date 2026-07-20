@@ -1,0 +1,7 @@
+services:
+  rhino-ai:
+    build: .
+    container_name: rhino-ai
+    restart: unless-stopped
+    environment:
+      - RHINO_TERRITORY=ARC Sovereign Land

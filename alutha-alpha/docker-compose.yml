@@ -1,0 +1,8 @@
+services:
+  rhino-ai:
+    build: ./rhino-ai
+    container_name: alutha-rhino
+    restart: unless-stopped
+    environment:
+      - RHINO_TERRITORY=ARC Sovereign Land
+      - RHINO_TREASURY=OTZA Treasury

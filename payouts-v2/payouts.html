@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PAYOUTS v2 — CRYTONET V4.0</title>
+<style>
+  :root {
+    --bg: #060d1a; --panel: #0b1626; --panel-2: #0f1e33; --line: #17304f;
+    --cyan: #22d3ee; --cyan-dim: #0e7490; --green: #34d399; --amber: #fbbf24;
+    --text: #e2e8f0; --muted: #7c93ad; --red: #f87171;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:20px 14px 60px; }
+  .wrap { max-width:560px; margin:0 auto; }
+  .crumb { color:var(--cyan); letter-spacing:3px; font-size:12px; font-weight:700; margin-bottom:4px; }
+  h1 { font-size:22px; letter-spacing:4px; font-weight:800; margin-bottom:4px; }
+  .sub { color:var(--muted); font-size:12px; margin-bottom:18px; }
+  .tag { float:right; color:var(--cyan); font-size:10px; letter-spacing:1px; text-align:right; line-height:1.6; }
+  .tabs { display:flex; gap:0; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .tab { flex:1; text-align:center; padding:12px; cursor:pointer; color:var(--muted); font-weight:700; letter-spacing:2px; font-size:13px; border:1px solid transparent; border-bottom:none; border-radius:8px 8px 0 0; }
+  .tab.active { background:var(--panel-2); color:var(--cyan); border-color:var(--line); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .card h2 { font-size:14px; letter-spacing:2px; margin-bottom:10px; }
+  .card p { color:var(--muted); font-size:13px; line-height:1.6; }
+  .status { display:flex; align-items:center; gap:10px; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:14px 0; }
+  .dot { width:10px; height:10px; border-radius:50%; }
+  .dot.g { background:var(--green); box-shadow:0 0 8px var(--green); }
+  .dot.a { background:var(--amber); box-shadow:0 0 8px var(--amber); }
+  .badge { font-size:10px; letter-spacing:1px; padding:3px 10px; border-radius:20px; margin-left:auto; }
+  .badge.g { border:1px solid var(--green); color:var(--green); }
+  .badge.a { border:1px solid var(--amber); color:var(--amber); }
+  .kv { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--panel-2); font-size:13px; }
+  .kv:last-child { border-bottom:none; }
+  .kv span { color:var(--muted); } .kv b { color:var(--text); font-weight:600; }
+  .btn { display:block; width:100%; text-align:center; margin-top:14px; padding:14px; border:none; border-radius:10px; font-size:15px; font-weight:700; letter-spacing:1px; cursor:pointer; text-decoration:none; }
+  .btn.cyan { background:linear-gradient(90deg,var(--cyan),var(--cyan-dim)); color:#03151c; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); }
+  .warn { border-left:3px solid var(--amber); background:#1a1408; padding:12px 14px; border-radius:0 8px 8px 0; font-size:12px; color:#d6c48a; line-height:1.6; margin-top:14px; }
+  .timeline { margin-top:12px; }
+  .tstep { display:flex; gap:12px; padding:8px 0; font-size:13px; color:var(--muted); }
+  .tstep .n { width:22px; height:22px; border-radius:50%; background:var(--panel-2); border:1px solid var(--cyan-dim); color:var(--cyan); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  code { background:#000; color:var(--cyan); padding:2px 7px; border-radius:5px; font-size:11px; }
+  .hidden { display:none; }
+  footer { text-align:center; color:#3b4c63; font-size:10px; letter-spacing:2px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="crumb">≡ PAYOUTS</div>
+  <h1>PAYOUT METHODS <span class="tag">CRYTONET V4.0 · CLASS-S<br/>FINANCIAL</span></h1>
+  <div class="sub">OTZA Treasury · Sovereign Fund Distribution</div>
+
+  <div class="tabs">
+    <div class="tab active" id="tabPaystack" onclick="showTab('paystack')">⚡ PAYSTACK</div>
+    <div class="tab" id="tabPaypal" onclick="showTab('paypal')">🅿️ PAYPAL</div>
+  </div>
+
+  <!-- ══════════ PAYSTACK RAIL ══════════ -->
+  <div id="paystack">
+    <div class="card">
+      <h2 style="color:var(--cyan)">⚡ PAYSTACK SETTLEMENT RAIL</h2>
+      <p>Customer card &amp; EFT payments settle <b style="color:var(--text)">automatically</b> into your Capitec account — no manual payout needed. Money in, money home.</p>
+
+      <div class="status">
+        <div class="dot g"></div>
+        <div><b style="font-size:14px;">Capitec ···· settlement account</b><br/><span style="color:var(--muted);font-size:11px;">Branch 470010 · ZAR</span></div>
+        <span class="badge g">ACTIVE</span>
+      </div>
+
+      <div class="kv"><span>Settlement mode</span><b>Automatic · next business day</b></div>
+      <div class="kv"><span>Payment request page</span><b>Ndlovu Pay ✅</b></div>
+      <div class="kv"><span>Mode</span><b id="psMode">TEST — flip to LIVE after first real test</b></div>
+
+      <a class="btn cyan" href="https://paystack.com/za" target="_blank">⚡ OPEN PAYSTACK DASHBOARD</a>
+      <a class="btn ghost" href="../ndlovu-pay/">💰 REQUEST A PAYMENT (NDLOVU PAY)</a>
+    </div>
+
+    <div class="card">
+      <h2 style="color:var(--cyan)">HOW MONEY FLOWS</h2>
+      <div class="timeline">
+        <div class="tstep"><div class="n">1</div><div>Client pays via Ndlovu Pay (card/EFT) or scans your Capitec QR</div></div>
+        <div class="tstep"><div class="n">2</div><div>Paystack confirms the payment instantly — you get the email</div></div>
+        <div class="tstep"><div class="n">3</div><div>Settlement lands in Capitec next business day — automatic</div></div>
+        <div class="tstep"><div class="n">4</div><div>Spend from Capitec. Done. No withdrawal forms, no 30-day rules.</div></div>
+      </div>
+      <div class="warn">⚠️ <b>Secret key hygiene:</b> your <code>sk_test_...</code> key was shared in chat — regenerate it in Paystack → Settings → API Keys ("Generate new secret key") before going live. Secrets live ONLY in Replit Secrets / Paystack dashboard. Never in chat, never in code.</div>
+    </div>
+  </div>
+
+  <!-- ══════════ PAYPAL RAIL ══════════ -->
+  <div id="paypal" class="hidden">
+    <div class="card">
+      <h2 style="color:#60a5fa">🅿️ PAYPAL PAYOUT ACCOUNT</h2>
+      <p>Send OTZA Treasury payouts directly to your PayPal account. Funds arrive within minutes.</p>
+
+      <div class="status">
+        <div class="dot a"></div>
+        <div><b style="font-size:14px;">motsepera6@gmail.com</b><br/><span style="color:var(--muted);font-size:11px;">Registered recipient · added Jul 14, 2026</span></div>
+        <span class="badge a">SANDBOX</span>
+      </div>
+
+      <div class="warn">⚠️ <b>PAYPAL API CREDENTIALS REQUIRED.</b> To activate live payouts, set <code>PAYPAL_CLIENT_ID</code>, <code>PAYPAL_CLIENT_SECRET</code> and <code>PAYPAL_ENV=live</code> in your Replit Account Secrets. Get credentials from the PayPal Developer Dashboard — after your PayPal Business account is live and Payouts access is approved.</div>
+
+      <div class="timeline">
+        <div class="tstep"><div class="n">1</div><div>Create PayPal account (Personal → upgrade to Business inside dashboard)</div></div>
+        <div class="tstep"><div class="n">2</div><div><code>developer.paypal.com</code> → Apps &amp; Credentials → Create App</div></div>
+        <div class="tstep"><div class="n">3</div><div>Add the 3 secrets in Replit → Settings → Account Secrets</div></div>
+        <div class="tstep"><div class="n">4</div><div>Apply for Payouts access (PayPal reviews; SA availability limited)</div></div>
+        <div class="tstep"><div class="n">5</div><div>Withdrawals to Capitec run via the free FNB bridge (30-day SA rule)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>OTZA TREASURY · CRYTONET V4.0 · MANDINGU NETWORK v3.0</footer>
+</div>
+
+<script>
+function showTab(t) {
+  document.getElementById('paystack').classList.toggle('hidden', t !== 'paystack');
+  document.getElementById('paypal').classList.toggle('hidden', t !== 'paypal');
+  document.getElementById('tabPaystack').classList.toggle('active', t === 'paystack');
+  document.getElementById('tabPaypal').classList.toggle('active', t === 'paypal');
+}
+</script>
+</body>
+</html>

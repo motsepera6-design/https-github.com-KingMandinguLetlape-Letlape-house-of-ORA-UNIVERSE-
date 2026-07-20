@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ndlovu Pay — Request a Payment</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-soft: #f0d982;
+    --bg: #0a0a0f;
+    --panel: #14141c;
+    --panel-2: #1c1c26;
+    --text: #f5f2e8;
+    --muted: #9a96a8;
+    --ok: #34d399;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at top, #16121f 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  .logo { font-size: 52px; line-height: 1; }
+  h1 {
+    font-size: 30px; letter-spacing: 2px; margin-top: 10px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 6px; letter-spacing: 1px; }
+  .card {
+    background: var(--panel); border: 1px solid #2a2a38; border-radius: 16px;
+    padding: 22px; margin-bottom: 18px;
+  }
+  .card h2 { font-size: 15px; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 5px; letter-spacing: .5px; }
+  input, textarea {
+    width: 100%; background: var(--panel-2); border: 1px solid #33333f; border-radius: 10px;
+    padding: 13px 14px; color: var(--text); font-size: 16px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  .amount-row { display: flex; align-items: center; gap: 10px; }
+  .zar { font-size: 22px; color: var(--gold); font-weight: 700; }
+  #amount { font-size: 26px; font-weight: 700; }
+  button.pay {
+    width: 100%; margin-top: 20px; padding: 16px; border: none; border-radius: 12px;
+    font-size: 17px; font-weight: 700; letter-spacing: 1px; cursor: pointer;
+    background: linear-gradient(90deg, var(--gold), #b8962e); color: #111;
+    transition: transform .1s ease, filter .2s ease;
+  }
+  button.pay:hover { filter: brightness(1.1); }
+  button.pay:active { transform: scale(.98); }
+  .msg { margin-top: 14px; font-size: 14px; text-align: center; min-height: 20px; }
+  .msg.ok { color: var(--ok); }
+  .msg.err { color: #f87171; }
+  .rail { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #23232f; }
+  .rail:last-child { border-bottom: none; }
+  .rail .ic { font-size: 22px; }
+  .rail b { color: var(--gold-soft); font-size: 14px; }
+  .rail p { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.5; }
+  ol.setup { padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+  ol.setup b { color: var(--text); }
+  code {
+    background: #000; color: var(--gold-soft); padding: 2px 8px; border-radius: 6px;
+    font-size: 12px; word-break: break-all;
+  }
+  footer { text-align: center; color: #555; font-size: 11px; margin-top: 26px; letter-spacing: 1px; }
+  .badge {
+    display: inline-block; font-size: 10px; letter-spacing: 1px; padding: 3px 10px;
+    border-radius: 20px; border: 1px solid var(--gold); color: var(--gold); margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">🐘</div>
+    <h1>NDLOVU PAY</h1>
+    <div class="sub">SOVEREIGN PAYMENT REQUESTS · SETTLES TO CAPITEC</div>
+    <div class="badge" style="border-color:#fbbf24;color:#fbbf24;">🧪 TEST MODE — NO REAL MONEY YET</div>
+    <div class="badge">MANDINGU NETWORK · ORA UNIVERSE</div>
+  </header>
+
+  <!-- ══════════ PAYMENT REQUEST FORM ══════════ -->
+  <div class="card">
+    <h2>Request a Payment</h2>
+
+    <label for="payerName">Payer name</label>
+    <input id="payerName" type="text" placeholder="Who is paying you?" autocomplete="off" />
+
+    <label for="payerEmail">Payer email (Paystack sends the receipt here)</label>
+    <input id="payerEmail" type="email" placeholder="payer@email.com" autocomplete="off" />
+
+    <label for="amount">Amount (ZAR)</label>
+    <div class="amount-row">
+      <span class="zar">R</span>
+      <input id="amount" type="number" min="5" step="0.01" placeholder="0.00" inputmode="decimal" />
+    </div>
+
+    <label for="desc">What is it for?</label>
+    <textarea id="desc" rows="2" placeholder="e.g. Website deposit · Invoice #001"></textarea>
+
+    <button class="pay" id="payBtn">⚡ CHARGE VIA PAYSTACK</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <!-- ══════════ SCAN TO PAY — LIVE NOW ══════════ -->
+  <div class="card" style="text-align:center;">
+    <h2>⚡ Scan to Pay — Live Now</h2>
+    <img src="qr-capitec.jpg" alt="Capitec Scan to Pay QR" onerror="this.closest('.card').style.display='none'" style="width:230px;max-width:80%;border-radius:14px;border:2px solid var(--gold);" />
+    <p style="color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6;">
+      Open <b style="color:var(--gold-soft);">any SA banking app</b> → Scan to Pay → point at this QR →
+      money lands in the Capitec account <b style="color:var(--gold-soft);">instantly</b>. No setup. No fees to receive.
+    </p>
+  </div>
+
+  <!-- ══════════ OTHER RAILS ══════════ -->
+  <div class="card">
+    <h2>Other Ways to Get Paid</h2>
+    <div class="rail">
+      <div class="ic">📲</div>
+      <div>
+        <b>PayShap — Instant, Free</b>
+        <p>Register <b>076 833 3937</b> as your Shap ID in the Capitec app. Anyone, any bank, pays your phone number — money lands instantly.</p>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="ic">🅿️</div>
+      <div>
+        <b>PayPal — International</b>
+        <p>Once your PayPal is live, withdraw via the free FNB bridge and nominate your Capitec account as the destination bank.</p>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="ic">🏦</div>
+      <div>
+        <b>Direct EFT</b>
+        <p>Share your Capitec account number + branch code <code>470010</code> for straight bank transfers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SETUP ══════════ -->
+  <div class="card">
+    <h2>⚙️ One-Time Setup (15 min)</h2>
+    <ol class="setup">
+      <li>Sign up free at <b>paystack.com/za</b> with your real SA details.</li>
+      <li>In the dashboard: <b>Settings → Preferences</b> → add your <b>Capitec account</b> as the settlement bank (branch <code>470010</code>). Paystack settles to Capitec automatically.</li>
+      <li>Go to <b>Settings → API Keys &amp; Webhooks</b> → copy your <b>Public Key</b> (starts with <code>pk_test_</code> or <code>pk_live_</code>).</li>
+      <li>Open this page's source, find <code>PAYSTACK_PUBLIC_KEY</code> at the top of the script, and paste your key between the quotes.</li>
+      <li>Test with the <b>test key</b> first (card <code>4084 0840 8408 4081</code>, any future expiry, any CVV). When it works, swap in the <b>live key</b>. Done. 🐘</li>
+    </ol>
+  </div>
+
+  <footer>NDLOVU AI · LETLAPE HOLDINGS · BUILT ON MANDINGU v3.0</footer>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ⚙️  CONFIG — PAYSTACK PUBLIC KEY (safe to commit — public by design)
+   Get it: paystack.com → Settings → API Keys & Webhooks
+   ════════════════════════════════════════════════════════════ */
+const PAYSTACK_PUBLIC_KEY = "pk_test_c54762a91ecceb7f3c02f6158b65cf713cfbbe0a"; // TEST MODE — swap to pk_live_... when ready for real money
+const MERCHANT_NAME = "Ndlovu AI";
+
+const $ = id => document.getElementById(id);
+
+$("payBtn").addEventListener("click", () => {
+  const msg = $("msg");
+  msg.className = "msg"; msg.textContent = "";
+
+  if (!PAYSTACK_PUBLIC_KEY.startsWith("pk_")) {
+    msg.className = "msg err";
+    msg.textContent = "⚠️ Setup needed: paste your Paystack public key in the page source (see One-Time Setup below).";
+    return;
+  }
+
+  const name  = $("payerName").value.trim();
+  const email = $("payerEmail").value.trim();
+  const amt   = parseFloat($("amount").value);
+  const desc  = $("desc").value.trim() || "Payment to " + MERCHANT_NAME;
+
+  if (!name)  { msg.className = "msg err"; msg.textContent = "Enter the payer's name."; return; }
+  if (!email || !email.includes("@")) { msg.className = "msg err"; msg.textContent = "Enter a valid payer email."; return; }
+  if (!amt || amt < 5) { msg.className = "msg err"; msg.textContent = "Minimum amount is R5."; return; }
+
+  const ref = "NDL-" + Date.now();
+
+  const handler = PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email,
+    amount: Math.round(amt * 100),   // Paystack works in kobo/cents
+    currency: "ZAR",
+    ref: ref,
+    metadata: {
+      custom_fields: [
+        { display_name: "Payer",       variable_name: "payer",       value: name },
+        { display_name: "Description", variable_name: "description", value: desc }
+      ]
+    },
+    callback: function (response) {
+      msg.className = "msg ok";
+      msg.textContent = "✅ Payment successful! Reference: " + response.reference +
+        " — Paystack will settle to your Capitec account.";
+    },
+    onClose: function () {
+      if (!msg.textContent) {
+        msg.className = "msg err";
+        msg.textContent = "Payment window closed — no charge was made.";
+      }
+    }
+  });
+
+  handler.openIframe();
+});
+</script>
+</body>
+</html>

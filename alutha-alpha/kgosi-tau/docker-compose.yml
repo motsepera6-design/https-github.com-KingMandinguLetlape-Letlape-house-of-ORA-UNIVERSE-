@@ -1,0 +1,5 @@
+services:
+  kgosi-tau:
+    build: .
+    container_name: kgosi-tau
+    restart: unless-stopped

@@ -16,6 +16,7 @@ class EventType(StrEnum):
     TREASURY_EXECUTED = "TreasuryExecuted"
     REGISTRY_UPDATED = "RegistryUpdated"
     CONTRACT_DEPLOYED = "ContractDeployed"
+    WORKFLOW_STARTED = "WorkflowStarted"
     WORKFLOW_COMPLETED = "WorkflowCompleted"
     WORKFLOW_FAILED = "WorkflowFailed"
     IDENTITY_AUTHENTICATED = "IdentityAuthenticated"

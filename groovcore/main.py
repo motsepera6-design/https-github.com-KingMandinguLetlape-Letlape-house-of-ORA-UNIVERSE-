@@ -14,6 +14,10 @@ from orchestrator.routes import router as orchestrator_router
 from orchestrator.court import COURT
 from orchestrator.registry import get_registry
 from governance.routes import router as governance_router
+from workflows.routes import router as workflows_router
+from workflows.treasury import CANONICAL
+from workflows.engine import get_workflow_engine
+from edge.routes import router as edge_router
 
 log = get_logger("groovcore")
 
@@ -38,6 +42,11 @@ async def lifespan(app: FastAPI):
             registry.register(manifest)
             registry.start(manifest.name)
     log.info(f"the court is assembled: {len(registry.list_agents())} agents online")
+    wf = get_workflow_engine()
+    for definition in CANONICAL:
+        if definition.name not in [d.name for d in wf.list_definitions()]:
+            wf.register(definition)
+    log.info(f"canonical workflows armed: {len(wf.list_definitions())}")
     log.info(f"groovcore online — env={s.env} port={s.port}")
     yield
     log.info("groovcore shutdown")
@@ -67,6 +76,8 @@ app.include_router(identity_router, prefix="/api/v1")
 app.include_router(monitoring_router, prefix="/api/v1")
 app.include_router(orchestrator_router, prefix="/api/v1")
 app.include_router(governance_router, prefix="/api/v1")
+app.include_router(workflows_router, prefix="/api/v1")
+app.include_router(edge_router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -75,7 +86,7 @@ def root():
         "system": "GROOVCORE v1.0",
         "doctrine": "Nothing bypasses Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge"],
     }
 
 

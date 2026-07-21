@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     sovereign_password: str = "change-me"
     redis_url: str = ""
     api_keys: str = ""
+    cf_account_id: str = ""
+    cf_api_token: str = ""
 
     @property
     def api_key_set(self) -> set[str]:

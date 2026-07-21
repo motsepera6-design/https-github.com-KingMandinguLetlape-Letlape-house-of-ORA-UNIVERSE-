@@ -16,7 +16,7 @@ ROLE_PERMISSIONS: dict[Role, set[str]] = {
         "agents:read", "agents:task",
         "governance:propose", "governance:read",
         "workflows:read", "workflows:run",
-        "events:read",
+        "events:read", "edge:read",
     },
     Role.AGENT: {"agents:read", "agents:task", "events:read", "events:publish"},
     Role.EXTERNAL: {"agents:read", "governance:read"},

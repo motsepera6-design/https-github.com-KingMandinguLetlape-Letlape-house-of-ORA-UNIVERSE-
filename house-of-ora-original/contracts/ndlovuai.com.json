@@ -10,9 +10,24 @@
     "oversight": "treasury_capital_flow"
   },
   "services": [
-    { "name": "commerce_engine", "type": "transaction_processing", "capacity": "50000_tps", "protocol": "rest_api" },
-    { "name": "market_intelligence", "type": "analytics", "capacity": "real_time", "protocol": "websocket" },
-    { "name": "payment_gateway", "type": "settlement", "capacity": "unlimited", "protocol": "iso_20022" }
+    {
+      "name": "commerce_engine",
+      "type": "transaction_processing",
+      "capacity": "50000_tps",
+      "protocol": "rest_api"
+    },
+    {
+      "name": "market_intelligence",
+      "type": "analytics",
+      "capacity": "real_time",
+      "protocol": "websocket"
+    },
+    {
+      "name": "payment_gateway",
+      "type": "settlement",
+      "capacity": "unlimited",
+      "protocol": "iso_20022"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "aws",

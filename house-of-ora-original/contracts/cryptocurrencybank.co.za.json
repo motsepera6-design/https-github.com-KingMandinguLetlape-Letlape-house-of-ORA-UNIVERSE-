@@ -10,9 +10,24 @@
     "oversight": "economic_architecture"
   },
   "services": [
-    { "name": "crypto_wallet", "type": "custodial_service", "capacity": "unlimited_wallets", "protocol": "rest_api" },
-    { "name": "blockchain_node", "type": "consensus", "capacity": "full_node_btc_eth", "protocol": "json_rpc" },
-    { "name": "defi_integration", "type": "smart_contract", "capacity": "multi_chain", "protocol": "web3_rpc" }
+    {
+      "name": "crypto_wallet",
+      "type": "custodial_service",
+      "capacity": "unlimited_wallets",
+      "protocol": "rest_api"
+    },
+    {
+      "name": "blockchain_node",
+      "type": "consensus",
+      "capacity": "full_node_btc_eth",
+      "protocol": "json_rpc"
+    },
+    {
+      "name": "defi_integration",
+      "type": "smart_contract",
+      "capacity": "multi_chain",
+      "protocol": "web3_rpc"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "dedicated_on_premises",

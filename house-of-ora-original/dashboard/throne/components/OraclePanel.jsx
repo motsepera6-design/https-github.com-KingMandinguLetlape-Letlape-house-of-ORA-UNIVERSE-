@@ -24,6 +24,7 @@ export default function OraclePanel({ oracle, nearo }) {
   if (!oracle) return <div className="panel-empty">Oracle data loading...</div>;
 
   const { nodes, fusion_engine, last_update } = oracle;
+  const passingNodes = nodes.filter(n => n.consensus).length;
   const totalSignals = nodes.reduce((s, n) => s + n.signal_count, 0);
   const consensusOk = fusion_engine.current_consensus >= fusion_engine.consensus_required;
 

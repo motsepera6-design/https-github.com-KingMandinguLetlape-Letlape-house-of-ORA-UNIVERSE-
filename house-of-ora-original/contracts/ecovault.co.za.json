@@ -10,9 +10,24 @@
     "oversight": "economic_architecture"
   },
   "services": [
-    { "name": "vault_storage", "type": "secure_storage", "capacity": "unlimited", "protocol": "rest_api" },
-    { "name": "asset_management", "type": "portfolio_optimization", "capacity": "real_time", "protocol": "graphql" },
-    { "name": "reserve_tracking", "type": "accounting", "capacity": "unlimited", "protocol": "rest_api" }
+    {
+      "name": "vault_storage",
+      "type": "secure_storage",
+      "capacity": "unlimited",
+      "protocol": "rest_api"
+    },
+    {
+      "name": "asset_management",
+      "type": "portfolio_optimization",
+      "capacity": "real_time",
+      "protocol": "graphql"
+    },
+    {
+      "name": "reserve_tracking",
+      "type": "accounting",
+      "capacity": "unlimited",
+      "protocol": "rest_api"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "azure",

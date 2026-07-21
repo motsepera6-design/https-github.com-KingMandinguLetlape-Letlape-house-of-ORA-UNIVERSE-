@@ -10,9 +10,24 @@
     "oversight": "digital_property"
   },
   "services": [
-    { "name": "p2p_network", "type": "distributed_mesh", "capacity": "1000000_nodes", "protocol": "libp2p" },
-    { "name": "distributed_storage", "type": "ipfs_backed", "capacity": "petabyte_scale", "protocol": "ipfs_protocol" },
-    { "name": "consensus_coordination", "type": "byzantine_fault_tolerant", "capacity": "dynamic", "protocol": "custom_bft" }
+    {
+      "name": "p2p_network",
+      "type": "distributed_mesh",
+      "capacity": "1000000_nodes",
+      "protocol": "libp2p"
+    },
+    {
+      "name": "distributed_storage",
+      "type": "ipfs_backed",
+      "capacity": "petabyte_scale",
+      "protocol": "ipfs_protocol"
+    },
+    {
+      "name": "consensus_coordination",
+      "type": "byzantine_fault_tolerant",
+      "capacity": "dynamic",
+      "protocol": "custom_bft"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "decentralized_mesh",

@@ -10,9 +10,24 @@
     "oversight": "ai_infrastructure"
   },
   "services": [
-    { "name": "compute_orchestration", "type": "kubernetes_multi_cloud", "capacity": "unlimited_scale", "protocol": "rest_api" },
-    { "name": "ai_model_hosting", "type": "model_serving", "capacity": "1000_concurrent_models", "protocol": "triton_inference" },
-    { "name": "federated_learning", "type": "distributed_ml", "capacity": "unlimited_participants", "protocol": "grpc" }
+    {
+      "name": "compute_orchestration",
+      "type": "kubernetes_multi_cloud",
+      "capacity": "unlimited_scale",
+      "protocol": "rest_api"
+    },
+    {
+      "name": "ai_model_hosting",
+      "type": "model_serving",
+      "capacity": "1000_concurrent_models",
+      "protocol": "triton_inference"
+    },
+    {
+      "name": "federated_learning",
+      "type": "distributed_ml",
+      "capacity": "unlimited_participants",
+      "protocol": "grpc"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "multi_cloud_hybrid",

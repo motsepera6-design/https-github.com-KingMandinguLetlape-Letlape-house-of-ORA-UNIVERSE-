@@ -10,9 +10,24 @@
     "oversight": "ai_infrastructure"
   },
   "services": [
-    { "name": "core_ai_engine", "type": "inference", "capacity": "unlimited", "protocol": "rest_api" },
-    { "name": "model_management", "type": "orchestration", "capacity": "1000_concurrent", "protocol": "grpc" },
-    { "name": "knowledge_base", "type": "vector_store", "capacity": "500gb", "protocol": "graphql" }
+    {
+      "name": "core_ai_engine",
+      "type": "inference",
+      "capacity": "unlimited",
+      "protocol": "rest_api"
+    },
+    {
+      "name": "model_management",
+      "type": "orchestration",
+      "capacity": "1000_concurrent",
+      "protocol": "grpc"
+    },
+    {
+      "name": "knowledge_base",
+      "type": "vector_store",
+      "capacity": "500gb",
+      "protocol": "graphql"
+    }
   ],
   "infrastructure": {
     "cloud_provider": "vercel",

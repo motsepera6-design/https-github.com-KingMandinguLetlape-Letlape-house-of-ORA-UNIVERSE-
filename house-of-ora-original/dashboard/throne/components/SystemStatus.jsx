@@ -14,6 +14,14 @@ export default function SystemStatus({ status }) {
       </div>
 
       <div className="status-card">
+        <h3>NEO STATE</h3>
+        <div className="state-badge" data-state={status.neo.state}>
+          {status.neo.state.toUpperCase()}
+        </div>
+        <p className="directives">Directives: {status.neo.directives_issued}</p>
+      </div>
+
+      <div className="status-card">
         <h3>COUNCILS</h3>
         <p className="count">{status.councils.length}</p>
         <div className="councils-mini">

@@ -20,7 +20,11 @@ from workflows.engine import get_workflow_engine
 from edge.routes import router as edge_router
 from knowledge.routes import router as knowledge_router
 from knowledge.seeds import ELEPHANT_SEEDS
-from knowledge.store import get_store
+from knowledge.store import get_store, set_store
+from governance.ledger import get_ledger
+from db.client import get_db
+from db.sinks import attach_ledger_sink
+from knowledge.pgstore import PgKnowledgeStore
 from monitoring.prometheus import router as prometheus_router
 
 log = get_logger("groovcore")
@@ -52,6 +56,13 @@ async def lifespan(app: FastAPI):
             wf.register(definition)
     log.info(f"canonical workflows armed: {len(wf.list_definitions())}")
     store = get_store()
+    db = get_db()
+    if db.enabled and db.connect():
+        if not isinstance(store, PgKnowledgeStore):
+            store = PgKnowledgeStore(db)
+            set_store(store)
+        attach_ledger_sink(get_ledger(), db)
+        log.info("persistence online — postgres holds the royal records")
     if store.count() == 0:
         for memory in ELEPHANT_SEEDS:
             store.remember(memory)
@@ -97,7 +108,7 @@ def root():
         "system": "GROOVCORE v1.0",
         "doctrine": "Nothing bypasses Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge", "persistence"],
     }
 
 

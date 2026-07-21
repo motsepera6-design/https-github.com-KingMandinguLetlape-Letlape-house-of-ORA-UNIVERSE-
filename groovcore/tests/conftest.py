@@ -11,7 +11,8 @@ from main import app
 
 @pytest.fixture(scope="session")
 def client():
-    return TestClient(app)
+    with TestClient(app) as c:  # context manager fires lifespan -> court assembles
+        yield c
 
 
 @pytest.fixture(scope="session")

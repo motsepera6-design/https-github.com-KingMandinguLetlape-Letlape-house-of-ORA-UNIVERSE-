@@ -10,6 +10,9 @@ from core.config import get_settings
 from core.logging import get_logger
 from identity.routes import router as identity_router
 from monitoring.routes import router as monitoring_router
+from orchestrator.routes import router as orchestrator_router
+from orchestrator.court import COURT
+from orchestrator.registry import get_registry
 
 log = get_logger("groovcore")
 
@@ -28,6 +31,12 @@ BANNER = r"""
 async def lifespan(app: FastAPI):
     print(BANNER)
     s = get_settings()
+    registry = get_registry()
+    for manifest in COURT:
+        if manifest.name not in [a.name for a in registry.list_agents()]:
+            registry.register(manifest)
+            registry.start(manifest.name)
+    log.info(f"the court is assembled: {len(registry.list_agents())} agents online")
     log.info(f"groovcore online — env={s.env} port={s.port}")
     yield
     log.info("groovcore shutdown")
@@ -55,6 +64,7 @@ async def request_log(request: Request, call_next):
 
 app.include_router(identity_router, prefix="/api/v1")
 app.include_router(monitoring_router, prefix="/api/v1")
+app.include_router(orchestrator_router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -63,7 +73,7 @@ def root():
         "system": "GROOVCORE v1.0",
         "doctrine": "Nothing bypasses Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator"],
     }
 
 

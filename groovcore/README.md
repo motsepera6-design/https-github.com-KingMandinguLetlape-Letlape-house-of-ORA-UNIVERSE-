@@ -3,7 +3,7 @@
 > Groovcore is NOT another AI assistant. It is the enterprise orchestration core of the
 > Letlape House of ORA Universe. **Every request flows through Groovcore. Nothing bypasses Groovcore.**
 
-## Phase 1 — Online ✅
+## Phase 1 + 2 — Online ✅
 
 | Module | Status | Exposes |
 |---|---|---|
@@ -11,13 +11,31 @@
 | **Event Bus** | ✅ | Canonical events (`AgentStarted`, `DecisionApproved`, `DecisionVetoed`, `TreasuryExecuted`, `RegistryUpdated`, `ContractDeployed`, `WorkflowCompleted`) — Redis Streams in prod, in-memory in dev |
 | **Monitoring** | ✅ | `/health` `/metrics` `/audit/events` — structured JSON logs, Grafana-ready |
 | **Secrets Manager** | ✅ | Vault abstraction — env backend + Azure Key Vault adapter, rotation support |
+| **Agent Orchestrator** | ✅ | `/agents` `/tasks` — registry, discovery, heartbeat/health, lifecycle, least-loaded task routing |
+
+## The Court (Phase 2)
+
+Six intelligences assembled at boot — order of authority per FIVE_BEASTS_PROTOCOL:
+
+| Agent | Kind | Holds |
+|---|---|---|
+| 🦁 **kgosi-tau** | sovereign | `governance:decree` `governance:command` `courage:lock` `constitution:guard` `pride:align` |
+| 🐘 **elephant** | memory | `memory:recall` `memory:pattern-detect` `veto:generational` `counsel:weigh-future` `precedent:lookup` |
+| 🦏 **rhino** | security | `security:enforce` `security:recover` `hellwatch:scan` `incident:respond` `tars:legal-review` |
+| 🐃 **buffalo** | operations | `ops:execute` `ops:momentum-lock` `herd:coordinate` `infra:maintain` `load:carry` |
+| 🐆 **cheetah** | speed | `scout:recon` `strike:fast-task` `escalate:handoff` `intel:rapid-scan` |
+| 🟣 **kamara** | runtime | `temple:invoke` `emissary:dispatch` `ora:registry` `flame:memory` `voice:interface` |
+
+Routing doctrine: a task names a **capability** — Groovcore picks the online agent with capacity
+(least-loaded first). No capable agent → task is **REJECTED**, never silently dropped.
+Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 
 ## Boot it
 ```bash
 cp .env.example .env   # set JWT secret + sovereign password
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite
+pytest -q              # full test suite (29 tests)
 ```
 
 ## Stack

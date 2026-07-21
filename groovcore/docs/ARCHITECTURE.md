@@ -2,7 +2,7 @@
 
 > Every request inside the ORA Universe flows through Groovcore. Nothing bypasses Groovcore.
 
-## Phase 1 (this build)
+## Phases 1–2 (this build)
 
 ```
                     ┌─────────────────────────────────────────┐
@@ -19,14 +19,16 @@
 │ AGENT>EXTERNAL │        └───────────────────┘       └──────────────────┘
 └────────────────┘
         │
-┌───────▼────────┐
-│ SECRETS MGR    │  env backend · Azure Key Vault adapter · rotation
-└────────────────┘
+┌───────▼────────┐     ┌──────────────────────────────────────────┐
+│ SECRETS MGR    │     │           AGENT ORCHESTRATOR             │
+│ env · Azure KV │     │  registry · heartbeat · least-loaded     │
+└────────────────┘     │  routing · lifecycle (FIVE_BEASTS court) │
+                       └──────────────────────────────────────────┘
 ```
 
 ## Phase map
 1. **Phase 1 ✅** — Core, Identity, Event Bus, Monitoring, Secrets, Docker, CI
-2. **Phase 2** — Agent Orchestrator (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah, Kamara)
+2. **Phase 2 ✅** — Agent Orchestrator (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah, Kamara)
 3. **Phase 3** — Governance Gateway (NEO → Kgosi Tau → Elephant veto → audit → blockchain)
 4. **Phase 4** — Workflow Engine (DAG, approvals, compensation) + API Gateway
 5. **Phase 5** — Knowledge Layer (vector memory), Observability (Grafana), K8s, IaC

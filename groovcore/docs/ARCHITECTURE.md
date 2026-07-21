@@ -2,7 +2,7 @@
 
 > Every request inside the ORA Universe flows through Groovcore. Nothing bypasses Groovcore.
 
-## Phases 1–2 (this build)
+## Phases 1–3 (this build)
 
 ```
                     ┌─────────────────────────────────────────┐
@@ -24,12 +24,18 @@
 │ env · Azure KV │     │  registry · heartbeat · least-loaded     │
 └────────────────┘     │  routing · lifecycle (FIVE_BEASTS court) │
                        └──────────────────────────────────────────┘
+
+        ┌──────────────────────────────────────────────────────────┐
+        │                  GOVERNANCE GATEWAY                      │
+        │  Law V constitution → Law II Elephant veto → Law IV seal │
+        │  → sha256 hash-chain ledger → blockchain anchor (web3)   │
+        └──────────────────────────────────────────────────────────┘
 ```
 
 ## Phase map
 1. **Phase 1 ✅** — Core, Identity, Event Bus, Monitoring, Secrets, Docker, CI
 2. **Phase 2 ✅** — Agent Orchestrator (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah, Kamara)
-3. **Phase 3** — Governance Gateway (NEO → Kgosi Tau → Elephant veto → audit → blockchain)
+3. **Phase 3 ✅** — Governance Gateway (NEO → Kgosi Tau → Elephant veto → hash-chain audit → blockchain anchor)
 4. **Phase 4** — Workflow Engine (DAG, approvals, compensation) + API Gateway
 5. **Phase 5** — Knowledge Layer (vector memory), Observability (Grafana), K8s, IaC
 

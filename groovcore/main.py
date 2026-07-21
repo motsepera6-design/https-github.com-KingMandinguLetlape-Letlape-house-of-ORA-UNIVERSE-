@@ -13,6 +13,7 @@ from monitoring.routes import router as monitoring_router
 from orchestrator.routes import router as orchestrator_router
 from orchestrator.court import COURT
 from orchestrator.registry import get_registry
+from governance.routes import router as governance_router
 
 log = get_logger("groovcore")
 
@@ -65,6 +66,7 @@ async def request_log(request: Request, call_next):
 app.include_router(identity_router, prefix="/api/v1")
 app.include_router(monitoring_router, prefix="/api/v1")
 app.include_router(orchestrator_router, prefix="/api/v1")
+app.include_router(governance_router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -73,7 +75,7 @@ def root():
         "system": "GROOVCORE v1.0",
         "doctrine": "Nothing bypasses Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance"],
     }
 
 

@@ -3,7 +3,7 @@
 > Groovcore is NOT another AI assistant. It is the enterprise orchestration core of the
 > Letlape House of ORA Universe. **Every request flows through Groovcore. Nothing bypasses Groovcore.**
 
-## Phase 1 + 2 — Online ✅
+## Phases 1–3 — Online ✅
 
 | Module | Status | Exposes |
 |---|---|---|
@@ -12,6 +12,32 @@
 | **Monitoring** | ✅ | `/health` `/metrics` `/audit/events` — structured JSON logs, Grafana-ready |
 | **Secrets Manager** | ✅ | Vault abstraction — env backend + Azure Key Vault adapter, rotation support |
 | **Agent Orchestrator** | ✅ | `/agents` `/tasks` — registry, discovery, heartbeat/health, lifecycle, least-loaded task routing |
+| **Governance Gateway** | ✅ | `/governance/directives` `/decisions` `/constitution` `/ledger` — NEO → Kgosi Tau → Elephant veto → hash-chained audit → blockchain anchor |
+
+## The Governance Pipeline (Phase 3)
+
+Every sovereign directive passes three laws before it binds:
+
+```
+NEO directive
+    │
+    ▼
+Law V — CONSTITUTION SUPREME      override attempt? → DENIED (audited)
+    │
+    ▼
+Law II — ELEPHANT BEFORE IRREVERSIBLE
+    │        MORTGAGES + irreversible → VETOED
+    │        generational score < 40  → VETOED
+    │        score < 70 or MORTGAGES  → CAUTIONED
+    ▼
+Law IV — KGOSI TAU SEALS THE DECREE ("By royal will, let it stand.")
+    │
+    ▼
+AUDIT — sha256 hash-chained ledger → blockchain anchor (web3-ready)
+```
+
+**Proven live:** *"sell ancestral land"* → `BLOCKED_BY_VETO` (score 0, precedent: *"1899 — the land never came back"*) ·
+*"override the constitution"* → `DENIED` · *"build school"* → `SEALED`. Ledger chain valid across all three.
 
 ## The Court (Phase 2)
 
@@ -35,7 +61,7 @@ Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 cp .env.example .env   # set JWT secret + sovereign password
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite (29 tests)
+pytest -q              # full test suite (46 tests)
 ```
 
 ## Stack

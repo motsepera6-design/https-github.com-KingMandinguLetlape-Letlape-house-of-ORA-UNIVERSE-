@@ -1,0 +1,27 @@
+import os
+os.environ["GROOVCORE_JWT_SECRET"] = "test-secret-key-for-pytest-only"
+os.environ["GROOVCORE_SOVEREIGN_USER"] = "papa-kgosi"
+os.environ["GROOVCORE_SOVEREIGN_PASSWORD"] = "test-pass"
+os.environ["GROOVCORE_API_KEYS"] = "test-agent-key-123"
+
+import pytest
+from fastapi.testclient import TestClient
+from main import app
+
+
+@pytest.fixture(scope="session")
+def client():
+    return TestClient(app)
+
+
+@pytest.fixture(scope="session")
+def sovereign_token(client):
+    r = client.post("/api/v1/auth/login",
+                    json={"username": "papa-kgosi", "password": "test-pass"})
+    assert r.status_code == 200, r.text
+    return r.json()["access_token"]
+
+
+@pytest.fixture(scope="session")
+def auth_headers(sovereign_token):
+    return {"Authorization": f"Bearer {sovereign_token}"}

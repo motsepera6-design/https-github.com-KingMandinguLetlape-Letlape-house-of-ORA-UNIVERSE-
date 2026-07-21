@@ -1,0 +1,72 @@
+"""GROOVCORE v1.0 — Sovereign Operating Core.
+
+Every request inside the ORA Universe flows through Groovcore.
+Nothing bypasses Groovcore.
+"""
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from core.config import get_settings
+from core.logging import get_logger
+from identity.routes import router as identity_router
+from monitoring.routes import router as monitoring_router
+
+log = get_logger("groovcore")
+
+BANNER = r"""
+   ██████╗ ██████╗  ██████╗  ██████╗ ██╗   ██╗ ██████╗ ██████╗ ██████╗ ███████╗
+  ██╔════╝ ██╔══██╗██╔═══██╗██╔═══██╗██║   ██║██╔════╝██╔═══██╗██╔══██╗██╔════╝
+  ██║  ███╗██████╔╝██║   ██║██║   ██║██║   ██║██║     ██║   ██║██████╔╝█████╗
+  ██║   ██║██╔══██╗██║   ██║██║   ██║╚██╗ ██╔╝██║     ██║   ██║██╔══██╗██╔══╝
+  ╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝ ╚████╔╝ ╚██████╗╚██████╔╝██║  ██║███████╗
+   ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝   ╚═══╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
+              SOVEREIGN OPERATING CORE — NOTHING BYPASSES GROOVCORE
+"""
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print(BANNER)
+    s = get_settings()
+    log.info(f"groovcore online — env={s.env} port={s.port}")
+    yield
+    log.info("groovcore shutdown")
+
+
+app = FastAPI(
+    title="GROOVCORE",
+    version="1.0.0",
+    description="Sovereign Operating Core of the Letlape House of ORA Universe",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+)
+
+
+@app.middleware("http")
+async def request_log(request: Request, call_next):
+    response = await call_next(request)
+    log.info(f"{request.method} {request.url.path} -> {response.status_code}")
+    return response
+
+
+app.include_router(identity_router, prefix="/api/v1")
+app.include_router(monitoring_router, prefix="/api/v1")
+
+
+@app.get("/")
+def root():
+    return {
+        "system": "GROOVCORE v1.0",
+        "doctrine": "Nothing bypasses Groovcore.",
+        "docs": "/docs",
+        "modules_online": ["identity", "events", "monitoring", "security"],
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=get_settings().port, reload=False)

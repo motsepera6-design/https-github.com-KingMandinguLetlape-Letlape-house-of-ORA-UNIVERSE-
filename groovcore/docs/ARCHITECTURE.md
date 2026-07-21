@@ -2,7 +2,7 @@
 
 > Every request inside the ORA Universe flows through Groovcore. Nothing bypasses Groovcore.
 
-## Phases 1–4 (this build)
+## Phases 1–5 (complete)
 
 ```
                     ┌─────────────────────────────────────────┐
@@ -25,16 +25,17 @@
 └────────────────┘     │  routing · lifecycle (FIVE_BEASTS court) │
                        └──────────────────────────────────────────┘
 
-        ┌──────────────────────────────────────────────────────────┐
-        │                  GOVERNANCE GATEWAY                      │
-        │  Law V constitution → Law II Elephant veto → Law IV seal │
-        │  → sha256 hash-chain ledger → blockchain anchor (web3)   │
-        └──────────────────────────────────────────────────────────┘
-
         ┌─────────────────────────────┐  ┌─────────────────────────┐
         │       WORKFLOW ENGINE       │  │    CLOUDFLARE EDGE      │
         │  DAG · approvals · reverse  │  │  zones · DNS upsert ·   │
         │  compensation on failure    │  │  token via secrets mgr  │
+        └─────────────────────────────┘  └─────────────────────────┘
+
+        ┌─────────────────────────────┐  ┌─────────────────────────┐
+        │       KNOWLEDGE LAYER       │  │      OBSERVABILITY      │
+        │  384d vector memory ·       │  │  /metrics/prometheus ·  │
+        │  namespaces · pgvector-ready│  │  Grafana dashboard      │
+        │  Elephant seeded at boot    │  │  K8s + Terraform IaC    │
         └─────────────────────────────┘  └─────────────────────────┘
 ```
 
@@ -43,7 +44,7 @@
 2. **Phase 2 ✅** — Agent Orchestrator (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah, Kamara)
 3. **Phase 3 ✅** — Governance Gateway (NEO → Kgosi Tau → Elephant veto → hash-chain audit → blockchain anchor)
 4. **Phase 4 ✅** — Workflow Engine (DAG, approvals, compensation) + Cloudflare Edge (DNS command of the domain fleet)
-5. **Phase 5** — Knowledge Layer (vector memory), Observability (Grafana), K8s, IaC
+5. **Phase 5 ✅** — Knowledge Layer (vector memory, Elephant seeded), Observability (Prometheus + Grafana), K8s manifests, Terraform IaC
 
 ## Doctrine
 - Modules communicate through events only — never tight coupling

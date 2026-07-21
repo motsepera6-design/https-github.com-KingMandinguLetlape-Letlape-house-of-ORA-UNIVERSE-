@@ -1,7 +1,8 @@
-"""GROOVCORE v1.0 — Sovereign Operating Core.
+"""GROOVCORE v2.0 — Sovereign Operating Platform.
 
 Every request inside the ORA Universe flows through Groovcore.
-Nothing bypasses Groovcore.
+Nothing bypasses Groovcore. Nothing is hardcoded inside Groovcore.
+Everything plugs into Groovcore.
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
@@ -25,6 +26,12 @@ from governance.ledger import get_ledger
 from db.client import get_db
 from db.sinks import attach_ledger_sink
 from knowledge.pgstore import PgKnowledgeStore
+from kernel.builtin import BUILTIN_PLUGINS
+from kernel.manager import get_plugin_manager
+from kernel.capabilities import get_capability_registry
+from kernel.plugin import PluginContext
+from kernel.routes import router as platform_router
+from events.bus import get_event_bus
 from monitoring.prometheus import router as prometheus_router
 
 log = get_logger("groovcore")
@@ -36,7 +43,7 @@ BANNER = r"""
   ██║   ██║██╔══██╗██║   ██║██║   ██║╚██╗ ██╔╝██║     ██║   ██║██╔══██╗██╔══╝
   ╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝ ╚████╔╝ ╚██████╗╚██████╔╝██║  ██║███████╗
    ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝   ╚═══╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
-              SOVEREIGN OPERATING CORE — NOTHING BYPASSES GROOVCORE
+              SOVEREIGN OPERATING PLATFORM — NOTHING BYPASSES GROOVCORE
 """
 
 
@@ -63,6 +70,20 @@ async def lifespan(app: FastAPI):
             set_store(store)
         attach_ledger_sink(get_ledger(), db)
         log.info("persistence online — postgres holds the royal records")
+    # ---- v2.0 platform: plugin runtime + capability registry ---------
+    manager = get_plugin_manager()
+    for plugin_cls in BUILTIN_PLUGINS:
+        manager.register(plugin_cls())
+    manager.discover()  # external plugins via entry points (temple, payments…)
+    manager.initialize_all(PluginContext(settings=s, bus=get_event_bus(), db=db))
+    manager.start_all()
+    registry_caps = get_capability_registry()
+    for plugin_info in manager.list():
+        plugin = manager.get(plugin_info["name"])
+        registry_caps.register_plugin(plugin)
+    log.info(
+        f"platform online: {manager.health_all()['running']}/{manager.health_all()['total']} plugins running, "
+        f"{registry_caps.count()} capabilities in the registry")
     if store.count() == 0:
         for memory in ELEPHANT_SEEDS:
             store.remember(memory)
@@ -74,8 +95,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="GROOVCORE",
-    version="1.0.0",
-    description="Sovereign Operating Core of the Letlape House of ORA Universe",
+    version="2.0.0",
+    description="Sovereign Operating Platform of the Letlape House of ORA Universe",
     lifespan=lifespan,
 )
 
@@ -99,16 +120,17 @@ app.include_router(governance_router, prefix="/api/v1")
 app.include_router(workflows_router, prefix="/api/v1")
 app.include_router(edge_router, prefix="/api/v1")
 app.include_router(knowledge_router, prefix="/api/v1")
+app.include_router(platform_router, prefix="/api/v1")
 app.include_router(prometheus_router, prefix="/api/v1")
 
 
 @app.get("/")
 def root():
     return {
-        "system": "GROOVCORE v1.0",
-        "doctrine": "Nothing bypasses Groovcore.",
+        "system": "GROOVCORE v2.0",
+        "doctrine": "Nothing bypasses Groovcore. Everything plugs into Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge", "persistence"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge", "persistence", "platform"],
     }
 
 

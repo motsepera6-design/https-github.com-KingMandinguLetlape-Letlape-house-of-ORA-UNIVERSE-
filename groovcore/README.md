@@ -3,7 +3,7 @@
 > Groovcore is NOT another AI assistant. It is the enterprise orchestration core of the
 > Letlape House of ORA Universe. **Every request flows through Groovcore. Nothing bypasses Groovcore.**
 
-## Phases 1–3 — Online ✅
+## Phases 1–4 — Online ✅
 
 | Module | Status | Exposes |
 |---|---|---|
@@ -13,6 +13,8 @@
 | **Secrets Manager** | ✅ | Vault abstraction — env backend + Azure Key Vault adapter, rotation support |
 | **Agent Orchestrator** | ✅ | `/agents` `/tasks` — registry, discovery, heartbeat/health, lifecycle, least-loaded task routing |
 | **Governance Gateway** | ✅ | `/governance/directives` `/decisions` `/constitution` `/ledger` — NEO → Kgosi Tau → Elephant veto → hash-chained audit → blockchain anchor |
+| **Workflow Engine** | ✅ | `/workflows` `/runs` `/approve` — DAG execution: task → governance → approval gates → compensation on failure |
+| **Cloudflare Edge** | ✅ | `/edge/zones` `/edge/zones/{zone}/dns` — live DNS command of the domain fleet (token from secrets manager, NEVER the repo) |
 
 ## The Governance Pipeline (Phase 3)
 
@@ -39,6 +41,20 @@ AUDIT — sha256 hash-chained ledger → blockchain anchor (web3-ready)
 **Proven live:** *"sell ancestral land"* → `BLOCKED_BY_VETO` (score 0, precedent: *"1899 — the land never came back"*) ·
 *"override the constitution"* → `DENIED` · *"build school"* → `SEALED`. Ledger chain valid across all three.
 
+## Workflows + Edge (Phase 4)
+
+Canonical workflows armed at boot:
+- **`invoice-to-treasury`** — intake (buffalo) → royal decree (SEALED by Kgosi Tau) → NEO approval gate →
+  treasury execution → archive in flame memory (kamara). Compensation steps armed: failure runs the undo chain in reverse.
+- **`land-transfer`** — any land movement faces the full constitutional court. Elephant veto doesn't advise — it BINDS,
+  and the workflow compensates automatically.
+
+**Proven live:** invoice workflow parked at `awaiting_approval`, NEO approved, run `completed` end-to-end —
+every step routed to the right beast. Cloudflare edge listed the live zone fleet through `/edge/zones`.
+
+> 🔐 Cloudflare token doctrine: `GROOVCORE_CF_API_TOKEN` lives in `.env` / secrets manager only.
+> The repo carries `.env.example` with empty placeholders — the token NEVER enters git.
+
 ## The Court (Phase 2)
 
 Six intelligences assembled at boot — order of authority per FIVE_BEASTS_PROTOCOL:
@@ -58,10 +74,10 @@ Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 
 ## Boot it
 ```bash
-cp .env.example .env   # set JWT secret + sovereign password
+cp .env.example .env   # set JWT secret + sovereign password (+ Cloudflare token for the edge)
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite (46 tests)
+pytest -q              # full test suite (65 tests)
 ```
 
 ## Stack
@@ -69,7 +85,7 @@ FastAPI · Python 3.12 (typed) · Redis Streams · PostgreSQL · Docker Compose 
 
 ## Integrates with
 Alutha ARC (blockchain) · Alutha Alpha (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah) ·
-Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO)
+Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO) · Cloudflare (edge)
 
 ---
 *Letlape House of ORA Universe — Groovcore is the spine.*

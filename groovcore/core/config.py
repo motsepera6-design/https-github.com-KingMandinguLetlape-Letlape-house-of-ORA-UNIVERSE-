@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     api_keys: str = ""
     cf_account_id: str = ""
     cf_api_token: str = ""
+    database_url: str = ""           # Supabase (prod) / Neon (staging) Postgres DSN
 
     @property
     def api_key_set(self) -> set[str]:

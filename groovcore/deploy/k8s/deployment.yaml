@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: groovcore
+  namespace: groovcore
+  labels:
+    app: groovcore
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: groovcore
+  template:
+    metadata:
+      labels:
+        app: groovcore
+    spec:
+      containers:
+        - name: groovcore
+          image: ghcr.io/kingmandingletlape/groovcore:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: groovcore-config
+            - secretRef:
+                name: groovcore-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: groovcore
+  namespace: groovcore
+spec:
+  selector:
+    app: groovcore
+  ports:
+    - port: 80
+      targetPort: 8000

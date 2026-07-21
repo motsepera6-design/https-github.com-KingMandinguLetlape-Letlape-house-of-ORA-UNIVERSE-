@@ -1,0 +1,22 @@
+# TLS terminates at Cloudflare edge — this ingress fronts the cluster.
+# Point api.xai-cloud.com (proxied) at this ingress via /edge/zones/xai-cloud.com/dns.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: groovcore
+  namespace: groovcore
+  annotations:
+    nginx.ingress.kubernetes.io/limit-rps: "20"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.xai-cloud.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: groovcore
+                port:
+                  number: 80

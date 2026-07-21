@@ -1,0 +1,20 @@
+{
+  "title": "GROOVCORE — Sovereign Operating Core",
+  "uid": "groovcore-v1",
+  "refresh": "10s",
+  "panels": [
+    {"id": 1, "title": "Events by type", "type": "timeseries",
+     "targets": [{"expr": "groovcore_events_total"}],
+     "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}},
+    {"id": 2, "title": "Court state (agents online)", "type": "stat",
+     "targets": [{"expr": "groovcore_agents{state=\"online\"}"}],
+     "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}},
+    {"id": 3, "title": "Governance decisions", "type": "bargauge",
+     "targets": [{"expr": "groovcore_governance_decisions_total"}],
+     "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}},
+    {"id": 4, "title": "Workflow runs", "type": "bargauge",
+     "targets": [{"expr": "groovcore_workflow_runs_total"}],
+     "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}}
+  ],
+  "schemaVersion": 39
+}

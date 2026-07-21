@@ -18,6 +18,10 @@ from workflows.routes import router as workflows_router
 from workflows.treasury import CANONICAL
 from workflows.engine import get_workflow_engine
 from edge.routes import router as edge_router
+from knowledge.routes import router as knowledge_router
+from knowledge.seeds import ELEPHANT_SEEDS
+from knowledge.store import get_store
+from monitoring.prometheus import router as prometheus_router
 
 log = get_logger("groovcore")
 
@@ -47,6 +51,11 @@ async def lifespan(app: FastAPI):
         if definition.name not in [d.name for d in wf.list_definitions()]:
             wf.register(definition)
     log.info(f"canonical workflows armed: {len(wf.list_definitions())}")
+    store = get_store()
+    if store.count() == 0:
+        for memory in ELEPHANT_SEEDS:
+            store.remember(memory)
+    log.info(f"knowledge layer seeded: {store.count()} memories in the long memory")
     log.info(f"groovcore online — env={s.env} port={s.port}")
     yield
     log.info("groovcore shutdown")
@@ -78,6 +87,8 @@ app.include_router(orchestrator_router, prefix="/api/v1")
 app.include_router(governance_router, prefix="/api/v1")
 app.include_router(workflows_router, prefix="/api/v1")
 app.include_router(edge_router, prefix="/api/v1")
+app.include_router(knowledge_router, prefix="/api/v1")
+app.include_router(prometheus_router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -86,7 +97,7 @@ def root():
         "system": "GROOVCORE v1.0",
         "doctrine": "Nothing bypasses Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge"],
     }
 
 

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: groovcore-config
+  namespace: groovcore
+data:
+  GROOVCORE_ENV: "production"
+  GROOVCORE_PORT: "8000"
+  GROOVCORE_JWT_ISSUER: "groovcore"
+  GROOVCORE_TOKEN_TTL_MINUTES: "60"
+  GROOVCORE_REDIS_URL: "redis://groovcore-redis:6379"

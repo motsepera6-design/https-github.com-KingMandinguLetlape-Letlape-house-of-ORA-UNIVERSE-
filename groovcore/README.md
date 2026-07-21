@@ -18,9 +18,22 @@
 | **Knowledge Layer** | ✅ | `/knowledge/remember` `/recall` `/stats` — vector memory (384d local embedder, pgvector-ready), Elephant seeded with 7 ancestral memories |
 | **Observability** | ✅ | `/metrics/prometheus` — events, agents, governance, workflows in Prometheus text format · Grafana dashboard + scrape config in `deploy/grafana/` |
 | **Deploy** | ✅ | `deploy/k8s/` (namespace, configmap, secret template, 2-replica deployment, redis, ingress) · `deploy/terraform/cloudflare.tf` (edge DNS as code) |
+| **Persistence** | ✅ | Postgres backends (Supabase prod / Neon staging) — audit ledger + decisions replicated on seal, pgvector knowledge store; memory fallback when no `GROOVCORE_DATABASE_URL` |
 
 > 🐘 **The long memory is online.** Ask: `GET /knowledge/recall?q=what happens when we sell the land`
 > and Elephant answers from precedent — *"The mineral reefs were sold once for quick coin. Only the holes remain."*
+
+## Persistence (the alignment layer)
+
+Set `GROOVCORE_DATABASE_URL` and the spine gains a memory that survives reboots:
+
+- **Schema** — `groovcore.*` on Supabase (prod) and Neon (staging): `audit_ledger`, `governance_decisions`, `agents`, `workflow_runs`, `knowledge` (pgvector, HNSW cosine index)
+- **Ledger sink** — every seal persists AFTER it is hashed (hash first, persist second; a DB failure logs loudly but never unbinds a decree)
+- **Knowledge** — `PgKnowledgeStore` swaps in at boot: same interface, recall runs as `<=>` cosine search in Postgres
+- **Graceful degradation** — no DSN or DB down → memory backends, 86 tests need no database
+
+**Proven live against Neon staging:** boot connected → *"sell the eastern fields"* → `BLOCKED_BY_VETO` sealed →
+`audit_ledger` holds `gov-000001` (GENESIS → `55aa299b…`) · `governance_decisions` holds the veto · 7 Elephant seeds in pgvector knowledge.
 
 ## Workflows + Edge (Phase 4)
 
@@ -83,15 +96,15 @@ Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 cp .env.example .env   # set JWT secret + sovereign password
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite (76 tests)
+pytest -q              # full test suite (86 tests)
 ```
 
 ## Stack
-FastAPI · Python 3.12 (typed) · Redis Streams · PostgreSQL · Docker Compose · GitHub Actions CI
+FastAPI · Python 3.12 (typed) · Redis Streams · PostgreSQL (Supabase prod / Neon staging) · Docker Compose · GitHub Actions CI
 
 ## Integrates with
 Alutha ARC (blockchain) · Alutha Alpha (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah) ·
-Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO)
+Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO) · Cloudflare (edge) · Supabase + Neon (persistence)
 
 ---
 *Letlape House of ORA Universe — Groovcore is the spine.*

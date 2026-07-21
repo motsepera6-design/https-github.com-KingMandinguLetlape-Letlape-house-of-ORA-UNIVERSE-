@@ -31,6 +31,9 @@ from kernel.manager import get_plugin_manager
 from kernel.capabilities import get_capability_registry
 from kernel.plugin import PluginContext
 from kernel.routes import router as platform_router
+from temple.routes import router as temple_router
+from policy.routes import router as policy_router
+from temple.bridge import get_temple_bridge
 from events.bus import get_event_bus
 from monitoring.prometheus import router as prometheus_router
 
@@ -77,6 +80,7 @@ async def lifespan(app: FastAPI):
     manager.discover()  # external plugins via entry points (temple, payments…)
     manager.initialize_all(PluginContext(settings=s, bus=get_event_bus(), db=db))
     manager.start_all()
+    get_temple_bridge()  # subscribes to TempleInvocationCompleted on the bus
     registry_caps = get_capability_registry()
     for plugin_info in manager.list():
         plugin = manager.get(plugin_info["name"])
@@ -121,6 +125,8 @@ app.include_router(workflows_router, prefix="/api/v1")
 app.include_router(edge_router, prefix="/api/v1")
 app.include_router(knowledge_router, prefix="/api/v1")
 app.include_router(platform_router, prefix="/api/v1")
+app.include_router(temple_router, prefix="/api/v1")
+app.include_router(policy_router, prefix="/api/v1")
 app.include_router(prometheus_router, prefix="/api/v1")
 
 
@@ -130,7 +136,7 @@ def root():
         "system": "GROOVCORE v2.0",
         "doctrine": "Nothing bypasses Groovcore. Everything plugs into Groovcore.",
         "docs": "/docs",
-        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge", "persistence", "platform"],
+        "modules_online": ["identity", "events", "monitoring", "security", "orchestrator", "governance", "workflows", "edge", "knowledge", "persistence", "platform", "temple", "policy"],
     }
 
 

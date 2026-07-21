@@ -17,9 +17,9 @@ ROLE_PERMISSIONS: dict[Role, set[str]] = {
         "governance:propose", "governance:read",
         "workflows:read", "workflows:run",
         "events:read", "edge:read", "knowledge:read", "knowledge:write",
-        "platform:read",
+        "platform:read", "temple:invoke", "temple:read", "policies:read",
     },
-    Role.AGENT: {"agents:read", "agents:task", "events:read", "events:publish", "knowledge:read", "knowledge:write", "platform:read"},
+    Role.AGENT: {"agents:read", "agents:task", "events:read", "events:publish", "knowledge:read", "knowledge:write", "platform:read", "temple:complete"},
     Role.EXTERNAL: {"agents:read", "governance:read"},
 }
 

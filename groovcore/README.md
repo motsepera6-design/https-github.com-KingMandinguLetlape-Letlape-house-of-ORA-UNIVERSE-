@@ -3,10 +3,18 @@
 > Groovcore is NOT another AI assistant. It is the enterprise orchestration platform of the
 > Letlape House of ORA Universe. **Every request flows through Groovcore. Nothing bypasses Groovcore.**
 
-## Phases 1–5 — COMPLETE ✅ · v2.0 Wave 1 — PLATFORM ✅
+## Phases 1–5 — COMPLETE ✅ · v2.0 Waves 1–2 ✅
 
 > 👑 **v2.0 — Groovcore is now a platform, not an application.**
 > Principle Zero: *Nothing bypasses Groovcore. Nothing is hardcoded inside Groovcore. Everything plugs into Groovcore.*
+
+| v2.0 Wave 2 | Status | Exposes |
+|---|---|---|
+| **Temple Bridge** | ✅ | `/temple/invoke` `/temple/complete` `/temple/invocations/{id}` — Kamara Temple OS as an **independent runtime** across the signed event bus (correlation ids, 202-accepted, completion over the wire). Loose coupling wins |
+| **Policy Engine** | ✅ | `/policies` — governance logic as data: constitution rules (immutable — Law V cannot be disabled, even by NEO), business/security/compliance rules, effects `DENY/CAUTION/SCORE_ADJUST`. NEO writes law at runtime; it binds immediately |
+| **Blockchain Adapter Layer** | ✅ | One anchor interface, five adapters: local · polygon · ethereum · near · **alutha-arc**. `GROOVCORE_ANCHOR_CHAIN` selects; unavailable chains degrade to local — *a seal is never lost because a chain is down* |
+
+**Proven live:** 10/10 plugins RUNNING · temple invocation `inv-000001` crossed the bridge and completed · NEO wrote land law at runtime → *"sell without elephant"* → **DENIED by Policy pol-0006** · 127 tests green, 100% backwards compatible.
 
 | v2.0 Wave 1 | Status | Exposes |
 |---|---|---|
@@ -23,7 +31,7 @@
 | **Monitoring** | ✅ | `/health` `/metrics` `/audit/events` — structured JSON logs, Grafana-ready |
 | **Secrets Manager** | ✅ | Vault abstraction — env backend + Azure Key Vault adapter, rotation support |
 | **Agent Orchestrator** | ✅ | `/agents` `/tasks` — registry, discovery, heartbeat/health, lifecycle, least-loaded task routing |
-| **Governance Gateway** | ✅ | `/governance/directives` `/decisions` `/constitution` `/ledger` — NEO → Kgosi Tau → Elephant veto → hash-chained audit → blockchain anchor |
+| **Governance Gateway** | ✅ | `/governance/directives` `/decisions` `/constitution` `/ledger` — NEO → Policy → Elephant veto → hash-chained audit → multi-chain anchor |
 | **Workflow Engine** | ✅ | `/workflows` `/runs` `/approve` — DAG execution: task → governance → approval gates → compensation on failure |
 | **Cloudflare Edge** | ✅ | `/edge/zones` `/edge/zones/{zone}/dns` — live DNS command of the domain fleet (token from secrets manager, NEVER the repo) |
 | **Knowledge Layer** | ✅ | `/knowledge/remember` `/recall` `/stats` — vector memory (384d local embedder, pgvector-ready), Elephant seeded with 7 ancestral memories |
@@ -60,9 +68,9 @@ every step routed to the right beast. Cloudflare edge listed the live zone fleet
 > 🔐 Cloudflare token doctrine: `GROOVCORE_CF_API_TOKEN` lives in `.env` / secrets manager only.
 > The repo carries `.env.example` with empty placeholders — the token NEVER enters git.
 
-## The Governance Pipeline (Phase 3)
+## The Governance Pipeline (Phase 3 + Policy Engine)
 
-Every sovereign directive passes three laws before it binds:
+Every sovereign directive passes the full pipeline before it binds:
 
 ```
 NEO directive
@@ -70,6 +78,9 @@ NEO directive
     ▼
 Law V — CONSTITUTION SUPREME      override attempt? → DENIED (audited)
     │
+    ▼
+POLICY ENGINE — standing law as data (business/security/compliance)
+    │        DENY rule? → DENIED · CAUTION rule? → caution on the seal
     ▼
 Law II — ELEPHANT BEFORE IRREVERSIBLE
     │        MORTGAGES + irreversible → VETOED
@@ -79,11 +90,11 @@ Law II — ELEPHANT BEFORE IRREVERSIBLE
 Law IV — KGOSI TAU SEALS THE DECREE ("By royal will, let it stand.")
     │
     ▼
-AUDIT — sha256 hash-chained ledger → blockchain anchor (web3-ready)
+AUDIT — sha256 hash-chained ledger → multi-chain anchor (local · polygon · ethereum · near · alutha-arc)
 ```
 
 **Proven live:** *"sell ancestral land"* → `BLOCKED_BY_VETO` (score 0, precedent: *"1899 — the land never came back"*) ·
-*"override the constitution"* → `DENIED` · *"build school"* → `SEALED`. Ledger chain valid across all three.
+*"override the constitution"* → `DENIED` · *"drain the treasury"* → `DENIED by Policy` · *"build school"* → `SEALED`.
 
 ## The Court (Phase 2)
 
@@ -107,7 +118,7 @@ Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 cp .env.example .env   # set JWT secret + sovereign password
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite (107 tests)
+pytest -q              # full test suite (127 tests)
 ```
 
 ## Stack
@@ -119,7 +130,7 @@ Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO) · Cloudf
 
 ## v2.0 Roadmap (per Nkhudu's Evolution Directive)
 - **Wave 1 ✅** — Plugin runtime, Capability Registry, signed event envelopes
-- **Wave 2** — Temple OS as independent runtime (event-bus bridge), Policy Engine, blockchain adapter layer (multi-chain anchor)
+- **Wave 2 ✅** — Temple OS bridge (independent runtime), Policy Engine, blockchain adapter layer (5 chains)
 - **Wave 3** — Memory evolution (working/semantic/procedural/legal), Observability platform (replay), multi-tenancy, Sovereign SDK
 
 ---

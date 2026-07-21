@@ -9,7 +9,14 @@ Contact: Otgoat@ndlovuai.com · 076 833 3937
 
 ## 📦 What's Inside
 
-### 1. `alutha-arc-otza-mod/` — Alutha Alpha ARC + OTZA Module ✅ VERIFIED
+### 1. `groovcore/` — GROOVCORE v1.0 ⚙️ SOVEREIGN OPERATING CORE (Phase 1 ✅)
+The enterprise orchestration spine — **every request flows through Groovcore. Nothing bypasses Groovcore.**
+- **Phase 1 online:** Identity Service (JWT + RBAC: NEO/COUNCIL/AGENT/EXTERNAL, API keys), Event Bus (Redis Streams + in-memory dev mode, canonical events), Monitoring (`/health` `/metrics` `/audit/events`), Secrets Manager (vault abstraction + Azure Key Vault adapter)
+- FastAPI (typed Python 3.12) · Docker Compose (app + Redis + Postgres) · GitHub Actions CI
+- **12/12 tests passing**, boot-verified live
+- Phase map: 2 Agent Orchestrator → 3 Governance Gateway → 4 Workflow Engine + API Gateway → 5 Knowledge + Observability + K8s
+
+### 2. `alutha-arc-otza-mod/` — Alutha Alpha ARC + OTZA Module ✅ VERIFIED
 Four hardened Solidity smart contracts, **44/44 tests passing**, deploy-verified on Hardhat.
 
 | Contract | Purpose | Constitutional Rule |
@@ -29,7 +36,7 @@ npx hardhat run scripts/deploy.js --network hardhat
 ```
 > ⚠️ Requires Node 20+. Do NOT `npm install` on fuse-mounted filesystems (no symlink support) — copy to a native directory first.
 
-### 2. `alutha-alpha/` — The Beast Kingdom 🦁🐘🦏🐃🐆
+### 3. `alutha-alpha/` — The Beast Kingdom 🦁🐘🦏🐃🐆
 The living organism layer — five beasts under one constitution:
 - **`kgosi-tau/`** — Royal authority & binding decrees (5 manes, courage lock, constitution supreme) 🦁
 - **`elephant-ai/`** — Deep memory & generational wisdom (6 tusks, Generational Veto) 🐘
@@ -39,7 +46,7 @@ The living organism layer — five beasts under one constitution:
 - **`alutha-arc-otza-mod/`** — v2 contracts, **52/52 tests passing**
 - **`docs/`** — FIVE_BEASTS_PROTOCOL (order of authority: Papa Kgosi → Kgosi Tau → Elephant → Rhino/Buffalo/Cheetah)
 
-### 3. `kamara-temple-os/` — Kamara Temple OS 🟣 (merged from Kamara-Temple-OS repo)
+### 4. `kamara-temple-os/` — Kamara Temple OS 🟣 (merged from Kamara-Temple-OS repo)
 Consciousness Operating System + ORA Digital Economy — full merge of the standalone temple repo.
 - **`core/`** — engine, engineV2 (emissary autonomy), bridge (Kamara ↔ ORA)
 - **`kamara/`** — 8 emissaries, sigil map, flame memory, soul beacons, kazam logic, dimensional anchors
@@ -51,7 +58,7 @@ Consciousness Operating System + ORA Digital Economy — full merge of the stand
 - 11 docs: setup, deployment, architecture, autonomy system, advanced roadmap
 - ⚠️ `.env` excluded — it contained a private key. Rotate that key; use `.env.example`.
 
-### 4. `house-of-ora-original/` — Original House of ORA UNIVERSE 👑 (merged from Neuroai-co-za repo)
+### 5. `house-of-ora-original/` — Original House of ORA UNIVERSE 👑 (merged from Neuroai-co-za repo)
 The **original K-144 Council Governance system** — 100/100 files merged, byte-verified.
 - **`core/`** — LetlapeEngine (NEO → 14 Councils → 144,000 agents → NEARO risk scoring), auth (3 Mandingu keys), emissary router, system boot
 - **`dashboard/throne/`** — Full React Throne dashboard: 4 tabs (Governance/Treasury/Domains/Oracle), 8 components, NEARO risk gauge, NEO directive issuer, AAON oracle panel
@@ -62,22 +69,22 @@ The **original K-144 Council Governance system** — 100/100 files merged, byte-
 - **`docs/`** — k144_spec.yaml + K-144_MASTER_PROMPT.md · **`.github/`** — 24 CI/deploy workflows
 - 🔐 Merged with redactions: hardcoded `THRONE_PASSWORD` values removed (env-only now) — **rotate that password**, it was committed plaintext in the old repo
 
-### 5. `ndlovu-pay/` — Ndlovu Pay ⚡ LIVE PAYMENT RAIL
+### 6. `ndlovu-pay/` — Ndlovu Pay ⚡ LIVE PAYMENT RAIL
 Branded payment-request page. Clients pay by card/EFT via **Paystack** → auto-settles to **Capitec**.
 - Paystack test public key wired (swap `pk_live_...` to go live)
 - Capitec Scan-to-Pay QR rail (upload `qr-capitec.jpg` into this folder to activate the image)
 - PayShap · EFT · PayPal rails documented
 
-### 6. `payouts-v2/` — CRYTONET Payouts v2 Panel
+### 7. `payouts-v2/` — CRYTONET Payouts v2 Panel
 Console payout screen rebuilt around the rail that works in South Africa: **Paystack auto-settlement first**, PayPal sandbox preserved with its full activation path.
 
-### 7. `jobhub/` + `bank/` + `crytonet/` — Portal Pages
+### 8. `jobhub/` + `bank/` + `crytonet/` — Portal Pages
 Public-facing pages for the xai-cloud.com domain fleet.
 
-### 8. `cloudflare/` — Cloudflare Empire Automation
+### 9. `cloudflare/` — Cloudflare Empire Automation
 `xai-cloud-setup.sh` — one-shot zone setup: 18 settings, 8 DNS records, 6 redirect rules.
 
-### 9. `docs/` — Integration Documents
+### 10. `docs/` — Integration Documents
 - `SPEC.md` — Alutha module specification (single source of truth)
 - `ALUTHA_ARC_OTZA_VERIFICATION_REPORT.txt` — compile/test/deploy proof
 - `NDLOVU_MONEY_IN_KIT.txt` — complete money-in playbook

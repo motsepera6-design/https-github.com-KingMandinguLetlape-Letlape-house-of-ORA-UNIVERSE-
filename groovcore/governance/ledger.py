@@ -1,9 +1,8 @@
 """Audit Ledger + Blockchain Anchor.
 
 Every governance decision is hashed (sha256) into the ledger — immutable.
-The anchor interface writes the hash on-chain; a web3 adapter slots in
-when GROOVCORE_ANCHOR_RPC + contract are configured. Until then the
-ledger anchor is local-but-verifiable (hash chain).
+Anchoring is delegated to the v2 adapter layer (governance/anchors.py):
+local hash-chain by default, multi-chain via GROOVCORE_ANCHOR_CHAIN.
 """
 import hashlib
 import json
@@ -51,7 +50,7 @@ class AuditLedger:
 
 
 class BlockchainAnchor:
-    """On-chain anchor — web3 adapter activates with GROOVCORE_ANCHOR_RPC."""
+    """Legacy on-chain anchor (v1) — superseded by governance/anchors.py."""
 
     def __init__(self, rpc_url: str = ""):
         self._rpc = rpc_url
@@ -61,24 +60,13 @@ class BlockchainAnchor:
         return bool(self._rpc)
 
     def anchor(self, audit_hash: str) -> str:
-        if not self.live:
-            ref = f"local-anchor:{audit_hash[:24]}"
-            log.info(f"anchor (local) {ref}")
-            return ref
-        # web3 path: submit hash to the Mandingu anchor contract
-        try:
-            from web3 import Web3  # type: ignore  # noqa: F401
-            ref = f"chain-anchor:{audit_hash[:24]}"  # contract call slots in here
-            log.info(f"anchor (chain) {ref}")
-            return ref
-        except ImportError:
-            ref = f"local-anchor:{audit_hash[:24]}"
-            log.info("web3 not installed — anchored locally")
-            return ref
+        ref = f"local-anchor:{audit_hash[:24]}"
+        log.info(f"anchor (local) {ref}")
+        return ref
 
 
 _ledger: AuditLedger | None = None
-_anchor: BlockchainAnchor | None = None
+_anchor = None
 
 
 def get_ledger() -> AuditLedger:
@@ -88,11 +76,16 @@ def get_ledger() -> AuditLedger:
     return _ledger
 
 
-def get_anchor() -> BlockchainAnchor:
+def get_anchor():
+    """Resolve the configured blockchain adapter (v2 adapter layer).
+
+    Returns an AnchorAdapter — local hash-chain by default, multi-chain
+    via GROOVCORE_ANCHOR_CHAIN (polygon | ethereum | near | alutha-arc).
+    """
     global _anchor
     if _anchor is None:
-        import os
-        _anchor = BlockchainAnchor(os.environ.get("GROOVCORE_ANCHOR_RPC", ""))
+        from governance.anchors import resolve_anchor
+        _anchor = resolve_anchor()
     return _anchor
 
 

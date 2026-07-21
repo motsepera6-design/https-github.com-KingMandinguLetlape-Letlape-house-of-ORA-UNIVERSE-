@@ -2,6 +2,7 @@
 
 Order of law (KGOSI_LAW):
   Law V   — constitution supreme: override attempts are DENIED outright
+  Policy  — standing law (business/security/compliance) as data
   Law II  — nothing irreversible without Elephant counsel; the veto BINDS
   Law IV  — the decree is sealed by Kgosi Tau and the pride is aligned
   Audit   — every decision is hash-chained into the ledger and anchored
@@ -16,6 +17,7 @@ from governance.ledger import get_anchor, get_ledger
 from governance.models import (
     DecisionStatus, Directive, GovernanceDecision, Verdict,
 )
+from policy.engine import get_policy_engine
 
 log = get_logger("groovcore.governance")
 _seq = itertools.count(1)
@@ -46,6 +48,14 @@ class GovernanceEngine:
             decision.reason = ROYAL_SPEECH_DENY
             return self._seal(decision, EventType.DECISION_VETOED)
 
+        # ---- Policy Engine: standing law (business/security/compliance)
+        policy_verdict = get_policy_engine().evaluate(directive)
+        if policy_verdict.deny is not None:
+            decision.status = DecisionStatus.DENIED
+            decision.reason = (f"Policy {policy_verdict.deny.id} — "
+                               f"{policy_verdict.deny.description}")
+            return self._seal(decision, EventType.DECISION_VETOED)
+
         # ---- Law II: irreversible commands face the long memory ------
         counsel = elephant.consult(directive)
         decision.counsel = counsel
@@ -59,13 +69,20 @@ class GovernanceEngine:
                 return self._seal(decision, EventType.DECISION_VETOED)
 
         # ---- Law IV: Kgosi Tau seals the decree -----------------------
-        if counsel.verdict == Verdict.CAUTIONED:
+        # Policy cautions attach to the seal; score adjustments shift counsel.
+        if policy_verdict.score_delta:
+            counsel.generational_score = max(
+                0, min(100, counsel.generational_score + policy_verdict.score_delta))
+        if counsel.verdict == Verdict.CAUTIONED or policy_verdict.cautions:
             decision.status = DecisionStatus.CAUTION_SEALED
+        caution_notes = ([f"Elephant score {counsel.generational_score}/100"]
+                         if counsel.verdict == Verdict.CAUTIONED else [])
+        caution_notes += [f"Policy {r.id}: {r.description}"
+                          for r in policy_verdict.cautions]
         decision.decree = (
             f"{ROYAL_SPEECH_SEAL} [{directive.domain}] {directive.command} "
             f"— sealed by Kgosi Tau under Mandingu law."
-            + (f" CAUTION: Elephant score {counsel.generational_score}/100."
-               if counsel.verdict == Verdict.CAUTIONED else ""))
+            + (f" CAUTION: {'; '.join(caution_notes)}." if caution_notes else ""))
         decision.reason = "decree sealed"
         return self._seal(decision, EventType.DECISION_APPROVED)
 

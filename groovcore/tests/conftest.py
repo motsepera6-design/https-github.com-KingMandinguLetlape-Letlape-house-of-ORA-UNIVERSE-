@@ -26,3 +26,16 @@ def sovereign_token(client):
 @pytest.fixture(scope="session")
 def auth_headers(sovereign_token):
     return {"Authorization": f"Bearer {sovereign_token}"}
+
+
+@pytest.fixture(scope="session")
+def neo_headers(auth_headers):
+    return auth_headers
+
+
+@pytest.fixture(scope="session")
+def council_headers(client):
+    from identity.models import Role, User
+    from identity.tokens import issue_token
+    user = User(username="council-test", role=Role.COUNCIL)
+    return {"Authorization": f"Bearer {issue_token(user).access_token}"}

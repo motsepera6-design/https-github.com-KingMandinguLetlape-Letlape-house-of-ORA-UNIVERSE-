@@ -1,6 +1,7 @@
 """Event Bus — Redis Streams in production, in-memory in dev.
 
 Doctrine: modules communicate through events only. Never tight coupling.
+v2: the bus seals every event with the realm's HMAC key at the gate.
 """
 from abc import ABC, abstractmethod
 from collections import defaultdict
@@ -10,6 +11,15 @@ from events.types import Event
 
 log = get_logger("groovcore.events")
 Handler = Callable[[Event], None]
+
+
+def _sign_if_needed(event: Event) -> Event:
+    """The bus seals every event with the realm's key — unsigned events
+    get signed at the gate; pre-signed events pass untouched."""
+    if not event.signature:
+        from core.config import get_settings
+        event.sign(get_settings().jwt_secret)
+    return event
 
 
 class EventBus(ABC):
@@ -31,6 +41,7 @@ class InMemoryEventBus(EventBus):
         self._seq = 0
 
     def publish(self, event: Event) -> str:
+        _sign_if_needed(event)
         self._seq += 1
         record = {"id": str(self._seq), **event.model_dump()}
         self._history.append(record)
@@ -64,6 +75,7 @@ class RedisStreamsBus(EventBus):
         log.info("redis streams event bus active")
 
     def publish(self, event: Event) -> str:
+        _sign_if_needed(event)
         return self._r.xadd(self.STREAM, {"data": event.model_dump_json()})
 
     def subscribe(self, event_type: str, handler: Handler) -> None:

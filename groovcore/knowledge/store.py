@@ -3,7 +3,7 @@
 Elephant's NeverForgets tusk lives here: every memory is embedded and
 searchable by meaning. Zero-dependency hashing embedder for the core;
 the pgvector adapter slots in when Postgres + vector extension are live
-(GROOVCORE_PG_DSN) — same interface, production scale.
+(GROOVCORE_DATABASE_URL) — same interface, production scale.
 """
 import hashlib
 import math
@@ -93,6 +93,12 @@ def get_store() -> KnowledgeStore:
     if _store is None:
         _store = InMemoryKnowledgeStore()
     return _store
+
+
+def set_store(store: KnowledgeStore) -> None:
+    """Swap the active store (pgvector in prod, memory in dev)."""
+    global _store
+    _store = store
 
 
 def reset_store() -> None:

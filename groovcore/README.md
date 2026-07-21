@@ -1,14 +1,25 @@
-# ⚙️ GROOVCORE v1.0 — Sovereign Operating Core
+# ⚙️ GROOVCORE v2.0 — Sovereign Operating Platform
 
-> Groovcore is NOT another AI assistant. It is the enterprise orchestration core of the
+> Groovcore is NOT another AI assistant. It is the enterprise orchestration platform of the
 > Letlape House of ORA Universe. **Every request flows through Groovcore. Nothing bypasses Groovcore.**
 
-## Phases 1–5 — COMPLETE ✅
+## Phases 1–5 — COMPLETE ✅ · v2.0 Wave 1 — PLATFORM ✅
+
+> 👑 **v2.0 — Groovcore is now a platform, not an application.**
+> Principle Zero: *Nothing bypasses Groovcore. Nothing is hardcoded inside Groovcore. Everything plugs into Groovcore.*
+
+| v2.0 Wave 1 | Status | Exposes |
+|---|---|---|
+| **Plugin Runtime** | ✅ | `/platform/plugins` `/platform/health` — one lifecycle (`initialize/start/stop/health/capabilities/version`), dynamic discovery via `groovcore.plugins` entry points, failure isolation (a fallen plugin never takes the platform down) |
+| **Capability Registry** | ✅ | `/platform/capabilities` `/platform/capabilities/{cap}/resolve` — Task → Registry → Best Plugin → Best Agent. Stopped plugins vanish from resolution |
+| **Event Envelope v2** | ✅ | Every event carries `correlation_id` `causation_id` `trace_id` `actor` `tenant` + **HMAC-SHA256 signature** — the bus seals events at the gate; tampering breaks `verify()` |
+
+**Proven live:** 8/8 built-in plugins RUNNING · `veto:generational` resolves → plugin `orchestrator` → agent **elephant** · `temple:invoke` → **kamara** · TaskRouted events sealed with correlation ids + signatures · 107 tests green, 100% backwards compatible.
 
 | Module | Status | Exposes |
 |---|---|---|
 | **Identity Service** | ✅ | `/auth/login` `/users` `/roles` `/tokens/verify` — JWT, RBAC (NEO/COUNCIL/AGENT/EXTERNAL), API keys |
-| **Event Bus** | ✅ | Canonical events (`AgentStarted`, `DecisionApproved`, `DecisionVetoed`, `TreasuryExecuted`, `RegistryUpdated`, `ContractDeployed`, `WorkflowCompleted`) — Redis Streams in prod, in-memory in dev |
+| **Event Bus** | ✅ | Canonical signed events — Redis Streams in prod, in-memory in dev |
 | **Monitoring** | ✅ | `/health` `/metrics` `/audit/events` — structured JSON logs, Grafana-ready |
 | **Secrets Manager** | ✅ | Vault abstraction — env backend + Azure Key Vault adapter, rotation support |
 | **Agent Orchestrator** | ✅ | `/agents` `/tasks` — registry, discovery, heartbeat/health, lifecycle, least-loaded task routing |
@@ -30,7 +41,7 @@ Set `GROOVCORE_DATABASE_URL` and the spine gains a memory that survives reboots:
 - **Schema** — `groovcore.*` on Supabase (prod) and Neon (staging): `audit_ledger`, `governance_decisions`, `agents`, `workflow_runs`, `knowledge` (pgvector, HNSW cosine index)
 - **Ledger sink** — every seal persists AFTER it is hashed (hash first, persist second; a DB failure logs loudly but never unbinds a decree)
 - **Knowledge** — `PgKnowledgeStore` swaps in at boot: same interface, recall runs as `<=>` cosine search in Postgres
-- **Graceful degradation** — no DSN or DB down → memory backends, 86 tests need no database
+- **Graceful degradation** — no DSN or DB down → memory backends, tests need no database
 
 **Proven live against Neon staging:** boot connected → *"sell the eastern fields"* → `BLOCKED_BY_VETO` sealed →
 `audit_ledger` holds `gov-000001` (GENESIS → `55aa299b…`) · `governance_decisions` holds the veto · 7 Elephant seeds in pgvector knowledge.
@@ -96,7 +107,7 @@ Every routing decision hits the event bus (`TaskRouted`) and the audit trail.
 cp .env.example .env   # set JWT secret + sovereign password
 pip install -r requirements.txt
 python main.py         # → http://localhost:8000/docs
-pytest -q              # full test suite (86 tests)
+pytest -q              # full test suite (107 tests)
 ```
 
 ## Stack
@@ -106,5 +117,10 @@ FastAPI · Python 3.12 (typed) · Redis Streams · PostgreSQL (Supabase prod / N
 Alutha ARC (blockchain) · Alutha Alpha (Kgosi Tau, Elephant, Rhino, Buffalo, Cheetah) ·
 Kamara Temple OS (runtime) · House of ORA (NEO, K-144, Throne, NEARO) · Cloudflare (edge) · Supabase + Neon (persistence)
 
+## v2.0 Roadmap (per Nkhudu's Evolution Directive)
+- **Wave 1 ✅** — Plugin runtime, Capability Registry, signed event envelopes
+- **Wave 2** — Temple OS as independent runtime (event-bus bridge), Policy Engine, blockchain adapter layer (multi-chain anchor)
+- **Wave 3** — Memory evolution (working/semantic/procedural/legal), Observability platform (replay), multi-tenancy, Sovereign SDK
+
 ---
-*Letlape House of ORA Universe — Groovcore is the spine.*
+*Letlape House of ORA Universe — Groovcore is the spine. Now the spine is a platform.*

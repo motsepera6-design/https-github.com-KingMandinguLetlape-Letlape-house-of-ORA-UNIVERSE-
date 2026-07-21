@@ -104,7 +104,36 @@ class PersistencePlugin(_ModulePlugin):
         return h
 
 
+class TemplePlugin(_ModulePlugin):
+    """Kamara Temple OS bridge — an independent runtime across the bus."""
+    name = "temple"
+    kind = "temple"
+    _caps = ["temple:invoke", "temple:complete", "flame:memory",
+             "emissary:dispatch", "ora:registry"]
+
+    def health(self):
+        from temple.bridge import get_temple_bridge
+        h = super().health()
+        h["pending_invocations"] = get_temple_bridge().pending()
+        return h
+
+
+class PolicyPlugin(_ModulePlugin):
+    """Policy Engine — governance logic as data."""
+    name = "policy"
+    _caps = ["policies:read", "policies:write", "policies:evaluate"]
+
+    def health(self):
+        from policy.engine import get_policy_engine
+        h = super().health()
+        rules = get_policy_engine().list()
+        h["rules"] = len(rules)
+        h["constitutional_rules"] = sum(1 for r in rules if r["constitutional"])
+        return h
+
+
 BUILTIN_PLUGINS = [
     IdentityPlugin, EventsPlugin, OrchestratorPlugin, GovernancePlugin,
     WorkflowsPlugin, KnowledgePlugin, EdgePlugin, PersistencePlugin,
+    TemplePlugin, PolicyPlugin,
 ]
